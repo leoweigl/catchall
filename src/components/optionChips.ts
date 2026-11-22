@@ -1,3 +1,4 @@
+import { chipColors } from "../data/chipColors";
 import { optionGroupList } from "../data/optionGroup";
 import type { Thought } from "../types";
 
@@ -10,8 +11,9 @@ export function optionChips(thought: Thought): HTMLDivElement {
 
     if (chipText !== undefined) {
       const chip = document.createElement("span");
-      chip.className = "font-semibold bg-orange-200 text-orange-900 rounded-2xl px-3"
+      chip.className = `${chipColors[oG.name]} text-md border-1 border-mauve-300 text-mauve-900 rounded-2xl px-4 py-0.5`
       chip.textContent = chipText;
+      
       chips.append(chip);
     }
 

@@ -22,20 +22,23 @@ export function reviewScreen(): HTMLDivElement {
 
     const thought = thoughts.at(0);
     if (thought === undefined) {
+        const container = document.createElement("div");
+        container.className = "flex flex-col items-center";
         const empty = document.createElement("p");
         empty.className = "bg-mist-300 text-mist-700 px-3 py-1 rounded-xl font-semibold"
         empty.textContent = "All thoughts sorted!"
-        reviewContainer.append(empty);
+        container.append(empty);
+        reviewContainer.append(container);
         return reviewContainer;
     }
 
     const title = document.createElement("p");
     const chip = optionChips(thought);
     const subtitle = document.createElement("p");
-    subtitle.textContent = "How do you want to proceed with this thought?"
+    subtitle.textContent = "How do you want to proceed with this thought?";
 
-    title.className = "font-semibold text-orange-900 text-xl"
-    subtitle.className = "mt-4"
+    title.className = "font-semibold text-indigo-700 text-2xl"
+    subtitle.className = "mt-4 font-semibold"
     thoughtCard.append(title);
     thoughtCard.append(chip);
     thoughtCard.append(subtitle);
