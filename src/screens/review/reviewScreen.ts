@@ -1,31 +1,48 @@
 import { optionChips } from "../../components/optionChips";
-import { KIND, URGENCY, WEIGHT } from "../../data/optionGroup";
+import { reviewButtons } from "./reviewButtons";
 import { loadThoughts } from "../../storage/loadThoughts";
+import { filterUnclosedThoughts } from "./filterUnclosedThoughts";
+import { sortThoughts } from "./sortThoughts";
 
 export function reviewScreen(): HTMLDivElement {
     const reviewHeader = document.createElement("h3");
+    reviewHeader.className = "text-2xl font-bold"
     reviewHeader.textContent = "Review Thoughts";
 
     const reviewContainer = document.createElement("div");
     reviewContainer.className = "flex flex-col gap-2"
     reviewContainer.append(reviewHeader);
 
+    const thoughtCard = document.createElement("div");
+    reviewContainer.append(thoughtCard);
+
     let thoughts = loadThoughts();
+    thoughts = filterUnclosedThoughts(thoughts);
+    thoughts = sortThoughts(thoughts);
 
-    for (const thought of thoughts) {
-        const thoughtCard = document.createElement("div");
-        const title = document.createElement("p");
-        title.textContent = thought.text;
-        title.className = "font-semibold"
-
-        thoughtCard.append(title);
-
-        thoughtCard.append(optionChips(thought));
-
-        thoughtCard.className = ""
-        reviewContainer.append(thoughtCard);
+    const thought = thoughts.at(0);
+    if (thought === undefined) {
+        const empty = document.createElement("p");
+        empty.className = "bg-mist-300 text-mist-700 px-3 py-1 rounded-xl font-semibold"
+        empty.textContent = "All thoughts sorted!"
+        reviewContainer.append(empty);
+        return reviewContainer;
     }
 
+    const title = document.createElement("p");
+    const chip = optionChips(thought);
+    const subtitle = document.createElement("p");
+    subtitle.textContent = "How do you want to proceed with this thought?"
+
+    title.className = "font-semibold text-orange-900 text-xl"
+    subtitle.className = "mt-4"
+    thoughtCard.append(title);
+    thoughtCard.append(chip);
+    thoughtCard.append(subtitle);
+    thoughtCard.className = "rounded-xl bg-orange-50 px-4 py-4 flex flex-col gap-2 items-center shadow-md"
+    title.textContent = thought.text;
+
+    thoughtCard.append(reviewButtons());
 
     return reviewContainer;
 }

@@ -1,7 +1,7 @@
 export function captureArea(): HTMLLabelElement {
     const label = document.createElement("label");
     const captureArea = document.createElement("textarea");
-    const span = document.createElement("span")
+    const span = document.createElement("span");
 
     captureArea.id = "captureArea";
     captureArea.name = "thought";

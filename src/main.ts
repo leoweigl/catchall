@@ -4,8 +4,8 @@ import { toastSpace } from './components/toastSpace';
 import { header } from './components/header';
 import { navButton } from './components/navButton';
 import { REVIEW_ROUTE, CAPTURE_ROUTE } from './data/routes';
-import { captureForm } from './screens/capture/captureForm';
 import { reviewScreen } from './screens/review/reviewScreen';
+import { captureScreen } from './screens/capture/captureScreen';
 
 const body = document.body;
 const shell = document.createElement("div");
@@ -30,7 +30,7 @@ function switchView() {
         nav.href = REVIEW_ROUTE.hash;
         nav.textContent = REVIEW_ROUTE.text;
 
-        main.replaceChildren(captureForm());
+        main.replaceChildren(captureScreen());
     }
 }
 
