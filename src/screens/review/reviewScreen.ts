@@ -5,7 +5,7 @@ import { filterUnclosedThoughts } from "./filterUnclosedThoughts";
 import { sortThoughts } from "./sortThoughts";
 
 export function reviewScreen(): HTMLDivElement {
-    const reviewHeader = document.createElement("h3");
+    const reviewHeader = document.createElement("h2");
     reviewHeader.className = "text-2xl font-bold"
     reviewHeader.textContent = "Review Thoughts";
 
@@ -38,14 +38,17 @@ export function reviewScreen(): HTMLDivElement {
     subtitle.textContent = "How do you want to proceed with this thought?";
 
     title.className = "font-semibold text-indigo-700 text-2xl"
-    subtitle.className = "mt-4 font-semibold"
+    subtitle.className = "font-semibold"
     thoughtCard.append(title);
     thoughtCard.append(chip);
-    thoughtCard.append(subtitle);
     thoughtCard.className = "rounded-xl bg-orange-50 px-4 py-4 flex flex-col gap-2 items-center shadow-md"
     title.textContent = thought.text;
 
-    thoughtCard.append(reviewButtons());
+    const decisionContainer = document.createElement("div")
+    decisionContainer.className = "mt-4 mb-2 border-1 border-indigo-700 shadow-sm bg-orange-100 flex flex-col items-center rounded-2xl py-3 px-4"
+    decisionContainer.append(subtitle);
+    decisionContainer.append(reviewButtons());
+    thoughtCard.append(decisionContainer);
 
     return reviewContainer;
 }

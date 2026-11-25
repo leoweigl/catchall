@@ -3,7 +3,7 @@ import { reviewButton } from "./reviewButton";
 
 export function reviewButtons(): HTMLDivElement {
     const reviewButtons: HTMLDivElement = document.createElement("div");
-    reviewButtons.className = "flex flex-wrap gap-2 py-2"
+    reviewButtons.className = "flex flex-wrap gap-3 py-2"
 
     DECISION.optionValues.forEach(d => {
         const button = reviewButton();

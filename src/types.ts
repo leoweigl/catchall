@@ -21,4 +21,4 @@ export type Urgency = typeof URGENCY.optionValues[number]["value"];
 export type Weight = typeof WEIGHT.optionValues[number]["value"];
 export type Kind = typeof KIND.optionValues[number]["value"];
 export type Decision = typeof DECISION.optionValues[number]["value"];
-type Name = "urgency" | "weight" | "kind" | "decision";
+export type Name = "urgency" | "weight" | "kind" | "decision";
