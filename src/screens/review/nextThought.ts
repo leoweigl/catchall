@@ -1,7 +1,7 @@
 import { loadThoughts } from "../../storage/loadThoughts";
 import type { Thought } from "../../types";
-import { filterUndecidedThoughts } from "./filterUndecidedThoughts";
-import { filterUnclosedThoughts } from "./filterUnclosedThoughts";
+import { filterUndecidedThoughts } from "../../lib/filterUndecidedThoughts";
+import { filterUnclosedThoughts } from "../../lib/filterUnclosedThoughts";
 import { sortThoughts } from "./sortThoughts";
 
 export function nextThought(): Thought | undefined {

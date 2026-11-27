@@ -22,3 +22,5 @@ export type Weight = typeof WEIGHT.optionValues[number]["value"];
 export type Kind = typeof KIND.optionValues[number]["value"];
 export type Decision = typeof DECISION.optionValues[number]["value"];
 export type Name = "urgency" | "weight" | "kind" | "decision";
+
+export type DeskDecision = Exclude<Decision, "release">;
