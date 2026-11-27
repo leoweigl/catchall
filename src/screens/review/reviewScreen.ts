@@ -1,54 +1,62 @@
-import { optionChips } from "../../components/optionChips";
-import { reviewButtons } from "./reviewButtons";
-import { loadThoughts } from "../../storage/loadThoughts";
-import { filterUnclosedThoughts } from "./filterUnclosedThoughts";
-import { sortThoughts } from "./sortThoughts";
+import { isDecision } from "../../lib/typeGuards";
+import { updateThought } from "../../storage/updateThought";
+import type { Thought } from "../../types";
+import { nextThought } from "./nextThought";
+import { thoughtCard } from "./thoughtCard";
 
 export function reviewScreen(): HTMLDivElement {
-    const reviewHeader = document.createElement("h2");
-    reviewHeader.className = "text-2xl font-bold"
-    reviewHeader.textContent = "Review Thoughts";
-
-    const reviewContainer = document.createElement("div");
-    reviewContainer.className = "flex flex-col gap-2"
-    reviewContainer.append(reviewHeader);
-
-    const thoughtCard = document.createElement("div");
-    reviewContainer.append(thoughtCard);
-
-    let thoughts = loadThoughts();
-    thoughts = filterUnclosedThoughts(thoughts);
-    thoughts = sortThoughts(thoughts);
-
-    const thought = thoughts.at(0);
-    if (thought === undefined) {
-        const container = document.createElement("div");
-        container.className = "flex flex-col items-center";
-        const empty = document.createElement("p");
-        empty.className = "bg-mist-300 text-mist-700 px-3 py-1 rounded-xl font-semibold"
-        empty.textContent = "All thoughts sorted!"
-        container.append(empty);
-        reviewContainer.append(container);
-        return reviewContainer;
+    function render() {
+        currentThought = nextThought();
+        const next = currentThought === undefined ? emptyThoughtContainer() : thoughtCard(currentThought);
+        
+        content.replaceWith(next);
+        content = next;
     }
 
-    const title = document.createElement("p");
-    const chip = optionChips(thought);
-    const subtitle = document.createElement("p");
-    subtitle.textContent = "How do you want to proceed with this thought?";
+    function emptyThoughtContainer(): HTMLDivElement {
+        const container = document.createElement("div");
+        container.className = "flex flex-col items-center";
 
-    title.className = "font-semibold text-indigo-700 text-2xl"
-    subtitle.className = "font-semibold"
-    thoughtCard.append(title);
-    thoughtCard.append(chip);
-    thoughtCard.className = "rounded-xl bg-orange-50 px-4 py-4 flex flex-col gap-2 items-center shadow-md"
-    title.textContent = thought.text;
+        const emptyText = document.createElement("p");
+        emptyText.className = "bg-mist-300 text-mist-700 px-3 py-1 rounded-xl font-semibold"
+        emptyText.textContent = "All thoughts sorted!"
+        container.append(emptyText);
 
-    const decisionContainer = document.createElement("div")
-    decisionContainer.className = "mt-4 mb-2 border-1 border-indigo-700 shadow-sm bg-orange-100 flex flex-col items-center rounded-2xl py-3 px-4"
-    decisionContainer.append(subtitle);
-    decisionContainer.append(reviewButtons());
-    thoughtCard.append(decisionContainer);
+        return container;
+    }
 
-    return reviewContainer;
+    const reviewScreen = document.createElement("div");
+    reviewScreen.className = "flex flex-col gap-2"
+
+    const reviewHeading = document.createElement("h2");
+    reviewHeading.className = "text-2xl font-bold"
+    reviewHeading.textContent = "Review Thoughts";
+
+    let currentThought: Thought | undefined;
+    let content: HTMLElement = document.createElement("div");
+
+    reviewScreen.append(reviewHeading, content);
+    render();
+
+    reviewScreen.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+
+        const button = event.target.closest("[data-decision]")
+        if (!(button instanceof HTMLElement)) return;
+
+        const decision = button.dataset.decision;
+        if (!isDecision(decision)) return;
+
+        if (currentThought === undefined) return;
+        const updated = { ...currentThought, decision}
+
+        if (decision === "release") {
+            updated.closedAt = Date.now();
+        }
+
+        updateThought(updated);
+        render();
+    })
+
+    return reviewScreen;
 }
