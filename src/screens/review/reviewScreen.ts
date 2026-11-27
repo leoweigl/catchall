@@ -1,6 +1,7 @@
 import { isDecision } from "../../lib/typeGuards";
 import { updateThought } from "../../storage/updateThought";
 import type { Thought } from "../../types";
+import { screenHeading } from "../screenHeading";
 import { nextThought } from "./nextThought";
 import { thoughtCard } from "./thoughtCard";
 
@@ -28,8 +29,7 @@ export function reviewScreen(): HTMLDivElement {
     const reviewScreen = document.createElement("div");
     reviewScreen.className = "flex flex-col gap-2"
 
-    const reviewHeading = document.createElement("h2");
-    reviewHeading.className = "text-2xl font-bold"
+    const reviewHeading = screenHeading();
     reviewHeading.textContent = "Review Thoughts";
 
     let currentThought: Thought | undefined;
