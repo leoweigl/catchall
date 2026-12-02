@@ -1,95 +1,55 @@
-import { URGENCY, WEIGHT } from "../../data/optionGroup";
+import { DESK_DECISIONS } from "../../data/deskDecisions";
+import { displayError } from "../../lib/displayError";
 import { filterByDecision } from "../../lib/filterByDecision";
 import { filterUnclosedThoughts } from "../../lib/filterUnclosedThoughts";
 import { loadThoughts } from "../../storage/loadThoughts";
+import { updateThought } from "../../storage/updateThought";
+import type { Thought } from "../../types";
 import { screenHeading } from "../screenHeading";
+import { deskList } from "./deskList";
 
 export function deskScreen(): HTMLDivElement {
+    let thoughts: Thought[] = [];
+
     const deskScreen = document.createElement("div");
     deskScreen.className = "flex flex-col gap-2";
 
     const deskHeading = screenHeading();
     deskHeading.textContent = "Desk";
-
     deskScreen.append(deskHeading);
 
-    const thoughts = loadThoughts();
+    const listContainer = document.createElement("div");
+    listContainer.className = "flex flex-col gap-2";
+    deskScreen.append(listContainer);
 
-    const doContainer = document.createElement("section");
-    doContainer.className = `
-        flex flex-col gap-2
-        px-4 py-2
-        
-    `;
-    const doList = document.createElement("ul");
-    doList.className = `
-        flex flex-col gap-2
-        mb-2
-    `;
+    render();
 
-    const doHeading = document.createElement("h3");
-    doHeading.className = `
-        text-lg font-semibold
-        rounded-xl
-    `;
+    deskScreen.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
 
-    doHeading.textContent = "To Do";
-    doContainer.append(doHeading);
-    doContainer.append(doList);
+        const button = event.target.closest("[data-id]")
+        if (!(button instanceof HTMLElement)) return;
 
-    const doThoughts = filterUnclosedThoughts(filterByDecision(thoughts, "do"));
+        const currentThought = thoughts.find(t => t.id === button.dataset.id);
 
-    doThoughts.forEach(t => {
-        const entry = document.createElement("li");
-        
-        const text = document.createElement("div");
-        text.className = `
-            flex flex-col
-        `;
-
-        const title = document.createElement("span");
-        title.textContent = `${t.text}`;
-
-        const subtitle = document.createElement("div");
-        subtitle.className = ``;
-        
-        const urgency = URGENCY.optionValues.find(v => v.value === t.urgency)?.text;
-        if (urgency !== undefined) {
-            subtitle.textContent = urgency;
+        if (currentThought === undefined) {
+            displayError(new Error("Thought not found"));
+            return;
         }
-        
-        const weight = WEIGHT.optionValues.find(v => v.value === t.weight)?.text;
-        if (weight !== undefined) {
-            subtitle.textContent += weight;
-        }
-        
-        entry.className = `
-            rounded-xl bg-orange-50
-            shadow-sm
-            flex justify-between items-center
-            px-4 py-2
-        `;
 
-        title.className = `
-            flex-1 font-semibold
-        `;
-
-        const button = document.createElement("button");
-        button.textContent = "";
-        button.className = `
-            size-6 rounded-xl
-            border-2 border-indigo-800
-            bg-indigo-50
-            shrink-0
-            hover:bg-indigo-200 hover:cursor-pointer
-            active:scale-98 duration-75
-        `;
-        text.append(title, subtitle);
-        entry.append(text, button);
-        doList.append(entry);
+        updateThought({ ...currentThought, closedAt: Date.now() });
+        render();
     });
 
-    deskScreen.append(doContainer);
+    function render() {
+        thoughts = loadThoughts();
+
+        const lists = DESK_DECISIONS.map(dD =>
+            deskList(dD, filterUnclosedThoughts(filterByDecision(thoughts, dD)))
+        );
+
+        listContainer.replaceChildren(...lists);
+    }
 
     return deskScreen;
 }

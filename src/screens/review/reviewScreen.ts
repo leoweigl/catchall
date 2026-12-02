@@ -1,3 +1,4 @@
+import { emptyThoughtInfo } from "../../components/emptyThoughtInfo";
 import { isDecision } from "../../lib/typeGuards";
 import { updateThought } from "../../storage/updateThought";
 import type { Thought } from "../../types";
@@ -8,22 +9,10 @@ import { thoughtCard } from "./thoughtCard";
 export function reviewScreen(): HTMLDivElement {
     function render() {
         currentThought = nextThought();
-        const next = currentThought === undefined ? emptyThoughtContainer() : thoughtCard(currentThought);
+        const next = currentThought === undefined ? emptyThoughtInfo("All thoughts sorted!") : thoughtCard(currentThought);
         
         content.replaceWith(next);
         content = next;
-    }
-
-    function emptyThoughtContainer(): HTMLDivElement {
-        const container = document.createElement("div");
-        container.className = "flex flex-col items-center";
-
-        const emptyText = document.createElement("p");
-        emptyText.className = "bg-mist-300 text-mist-700 px-3 py-1 rounded-xl font-semibold"
-        emptyText.textContent = "All thoughts sorted!"
-        container.append(emptyText);
-
-        return container;
     }
 
     const reviewScreen = document.createElement("div");
@@ -56,7 +45,7 @@ export function reviewScreen(): HTMLDivElement {
 
         updateThought(updated);
         render();
-    })
+    });
 
     return reviewScreen;
 }

@@ -35,7 +35,7 @@ export const DECISION = {
     title: "Decision",
     name: "decision",
     optionValues: [
-        { value: "do", text: "Do" },
+        { value: "do", text: "To Do" },
         { value: "clarify", text: "Clarify" },
         { value: "release", text: "Release" },
         { value: "discuss", text: "Discuss" }
