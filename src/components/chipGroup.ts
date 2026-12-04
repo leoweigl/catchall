@@ -6,7 +6,11 @@ export function chipGroup(optionGroup: OptionGroup, form: HTMLFormElement): HTML
   fieldset.className = "min-w-0";
 
   const optionTitle = document.createElement("legend");
-  optionTitle.className = "font-semibold mb-1";
+  optionTitle. className = `
+    font-semibold text-lg
+    md:text-xl
+    mb-1 mt-2
+  `;
   optionTitle.textContent = optionGroup.title;
 
   const optionDiv = document.createElement("div");
@@ -19,7 +23,20 @@ export function chipGroup(optionGroup: OptionGroup, form: HTMLFormElement): HTML
     const label = document.createElement("label");
     const chip = document.createElement("input");
 
-    label.className = "duration-75 flex items-center px-3 py-1 rounded-xl bg-mist-300 shadow-sm shadow-mist-400 hover:bg-mist-400 hover:cursor-pointer has-checked:bg-mist-700 has-checked:text-mist-50 has-focus-visible:ring-2 has-focus-visible:ring-orange-600";
+    label.className = `
+      duration-75
+      flex items-center
+      text-lg
+      px-3 py-1
+      rounded-xl bg-mist-300
+      shadow-sm shadow-mist-400
+      hover:bg-mist-400
+      hover:cursor-pointer
+      has-checked:bg-mist-700
+      has-checked:text-mist-50
+      has-focus-visible:ring-2
+      has-focus-visible:ring-orange-600
+    `;
     label.textContent = option.text;
 
     chip.id = option.value;

@@ -16,8 +16,10 @@ export function deskList(option: DeskDecision, thoughts: Thought[]): HTMLElement
     const heading = document.createElement("h3");
     heading.textContent = optionText === undefined ? option : optionText;
     heading.className = `
-        text-xl font-bold
+        md:text-2xl md:font-bold
+        text-xl font-semibold
         text-center
+        md:py-2
         py-1
         drop-shadow-md
         border-2 border-indigo-800
@@ -70,7 +72,7 @@ export function deskList(option: DeskDecision, thoughts: Thought[]): HTMLElement
         `;
 
         title.className = `
-            font-semibold md:text-xl text-lg
+            font-semibold md:text-xl text-xl
             break-words
         `;
 

@@ -1,5 +1,5 @@
 export function screenHeading(): HTMLHeadingElement {
     const heading = document.createElement("h2");
-    heading.className = "text-xl md:text-2xl font-bold"
+    heading.className = "text-2xl md:text-3xl font-bold"
     return heading;
 }

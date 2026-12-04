@@ -8,6 +8,7 @@ import { reviewScreen } from './screens/review/reviewScreen';
 import { captureScreen } from './screens/capture/captureScreen';
 import { deskScreen } from './screens/desk/deskScreen';
 import { navContainer } from './components/navContainer';
+import '@fontsource-variable/source-sans-3';
 
 const body = document.body;
 const shell = document.createElement("div");
