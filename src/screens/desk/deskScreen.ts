@@ -30,6 +30,9 @@ export function deskScreen(): HTMLDivElement {
         const button = event.target.closest("[data-id]")
         if (!(button instanceof HTMLElement)) return;
 
+        const entry = button.closest("li");
+        if (entry?.classList.contains("line-through")) return;
+
         const currentThought = thoughts.find(t => t.id === button.dataset.id);
 
         if (currentThought === undefined) {
@@ -38,7 +41,9 @@ export function deskScreen(): HTMLDivElement {
         }
 
         updateThought({ ...currentThought, closedAt: Date.now() });
-        render();
+        entry?.classList.add("line-through", "opacity-50");
+
+        setTimeout(render, 500);
     });
 
     function render() {

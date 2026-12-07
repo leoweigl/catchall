@@ -8,7 +8,7 @@ export function header(): HTMLElement {
 
     const heading = document.createElement("h1");
     heading.textContent = "catchall";
-    heading.className = "text-3xl md:text-4xl font-bold";
+    heading.className = "text-3xl sm:text-4xl font-bold";
 
     header.append(heading);
 
