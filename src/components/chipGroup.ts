@@ -29,7 +29,7 @@ export function chipGroup(optionGroup: OptionGroup, form: HTMLFormElement): HTML
       text-lg
       px-3 py-1
       rounded-xl bg-mist-300
-      shadow-sm shadow-mist-400
+      drop-shadow-sm drop-shadow-mist-500
       hover:bg-mist-400
       hover:cursor-pointer
       has-checked:bg-mist-700
