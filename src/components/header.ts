@@ -1,3 +1,6 @@
+import { hamburgerButton } from "./hamburgerButton";
+import { popoverMenu } from "./popoverMenu";
+
 export function header(): HTMLElement {
     const header = document.createElement("header");
     header.className = `
@@ -15,23 +18,13 @@ export function header(): HTMLElement {
     heading.textContent = "catchall";
     heading.className = "text-3xl sm:text-4xl font-bold";
 
-    const hamburger = document.createElement("button");
-    hamburger.textContent = "☰";
-    hamburger.ariaLabel = "Menu"
-    hamburger.className = `
-        text-3xl mt-0.5
-        px-2 py-0.5 rounded-xl sm:rounded-2xl
-        text-mist-950
-        border-2 border-transparent
-        focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:outline-none
-        hover:bg-mist-300 hover:cursor-pointer hover:border-mist-400
-        duration-150
-    `;
+    const hamburgerMenuButton = hamburgerButton();
+    const popover = popoverMenu();
 
-    leftHeadContainer.append(hamburger);
-    leftHeadContainer.append(heading);
+    hamburgerMenuButton.popoverTargetElement = popover;
 
-    header.append(leftHeadContainer)
+    leftHeadContainer.append(hamburgerMenuButton, heading);
+    header.append(leftHeadContainer, popover);
 
     return header;
 }

@@ -13,6 +13,11 @@ export const DESK_ROUTE = {
     text: "Desk"
 } as const;
 
+export const ARCHIVE_ROUTE = {
+    hash: "#/archive",
+    text: "Archive"
+} as const;
+
 export const routes = [
     CAPTURE_ROUTE, REVIEW_ROUTE, DESK_ROUTE
 ] as const;

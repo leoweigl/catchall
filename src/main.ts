@@ -3,12 +3,13 @@ import './style.css'
 import { toastSpace } from './components/toastSpace';
 import { header } from './components/header';
 import { navButton } from './components/navButton';
-import { REVIEW_ROUTE, CAPTURE_ROUTE, DESK_ROUTE, routes } from './data/routes';
+import { REVIEW_ROUTE, CAPTURE_ROUTE, DESK_ROUTE, routes, ARCHIVE_ROUTE } from './data/routes';
 import { reviewScreen } from './screens/review/reviewScreen';
 import { captureScreen } from './screens/capture/captureScreen';
 import { deskScreen } from './screens/desk/deskScreen';
 import { navContainer } from './components/navContainer';
 import '@fontsource-variable/source-sans-3';
+import { archiveScreen } from './screens/archive/archiveScreen';
 
 const body = document.body;
 const shell = document.createElement("div");
@@ -30,15 +31,15 @@ navGroup.append(...navs);
 appHeader.append(navGroup);
 shell.append(appHeader, main, toastSpace());
 
-
 function switchView() {
     const hash = location.hash || CAPTURE_ROUTE.hash;
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>("nav a");
 
-    navs.forEach(n => {
-        if (hash === n.hash) {
-            n.ariaCurrent = "page";
+    navLinks.forEach(l => {
+        if (hash === l.hash) {
+            l.ariaCurrent = "page";
         } else {
-            n.ariaCurrent = null;
+            l.ariaCurrent = null;
         }
     });
 
@@ -51,6 +52,9 @@ function switchView() {
             break;
         case DESK_ROUTE.hash:
             main.replaceChildren(deskScreen());
+            break;
+        case ARCHIVE_ROUTE.hash:
+            main.replaceChildren(archiveScreen());
             break;
         default:
             location.hash = CAPTURE_ROUTE.hash;
