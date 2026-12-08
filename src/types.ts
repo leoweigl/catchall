@@ -17,6 +17,8 @@ export type Thought = {
     closedAt?: number
 }
 
+export type ClosedThought = Thought & { closedAt: number };
+
 export type Urgency = typeof URGENCY.optionValues[number]["value"];
 export type Weight = typeof WEIGHT.optionValues[number]["value"];
 export type Kind = typeof KIND.optionValues[number]["value"];

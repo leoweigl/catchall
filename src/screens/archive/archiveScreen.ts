@@ -1,13 +1,20 @@
+import { filterClosedThoughts } from "../../lib/filterClosedThoughts";
+import { loadThoughts } from "../../storage/loadThoughts";
 import { screenHeading } from "../screenHeading";
+import { archiveList } from "./archiveList";
+import { sortThoughtsByClosed } from "./sortThoughtsByClosed";
 
 export function archiveScreen(): HTMLDivElement {
-    const archiveContainer = document.createElement("div");
-    archiveContainer.className = "flex flex-col gap-2";
+    const thoughts = loadThoughts();
+
+    const archiveScreen = document.createElement("div");
+    archiveScreen.className = "flex flex-col gap-2";
 
     const archiveHeader = screenHeading();
     archiveHeader.textContent = "Archive";
+    archiveScreen.append(archiveHeader);
+    
+    archiveScreen.append(archiveList(sortThoughtsByClosed(filterClosedThoughts(thoughts))));
 
-    archiveContainer.append(archiveHeader);
-
-    return archiveContainer;
+    return archiveScreen;
 }
