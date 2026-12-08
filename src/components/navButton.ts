@@ -3,7 +3,7 @@ export function navButton(): HTMLAnchorElement {
     navButton.className = `
         flex justify-center items-center
         font-semibold
-        px-2 py-1 rounded-lg sm:px-4 sm:rounded-xl
+        px-2 py-0.5 rounded-lg sm:px-4 sm:py-1 sm:rounded-xl
         text-mist-700 sm:text-lg text-base
         border-2 border-transparent
         focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:outline-none
