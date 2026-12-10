@@ -26,3 +26,13 @@ export type Decision = (typeof DECISION.optionValues)[number]["value"];
 export type Name = "urgency" | "weight" | "kind" | "decision";
 
 export type DeskDecision = Exclude<Decision, "release">;
+
+export type AxisValues = {
+    urgency: Urgency;
+    weight: Weight;
+    kind: Kind;
+};
+
+export type ChipColors = {
+    [K in keyof AxisValues]: Record<AxisValues[K], string[]>;
+};

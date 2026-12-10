@@ -1,4 +1,4 @@
-import { chipColors } from "../data/chipColors";
+import { chipClasses } from "../data/chipColors";
 import { optionGroupList } from "../data/optionGroup";
 import type { Thought } from "../types";
 
@@ -24,7 +24,7 @@ export function optionChips(thought: Thought): HTMLDivElement {
             `;
 
             if (option !== undefined) {
-                chip.classList.add(...chipColors[oG.name][option]);
+                chip.classList.add(...chipClasses(oG.name, option));
             }
 
             chip.textContent = chipText;

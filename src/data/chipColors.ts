@@ -1,9 +1,6 @@
-import type { OptionGroup } from "../types";
+import type { AxisValues, ChipColors } from "../types";
 
-export const chipColors: Record<
-    OptionGroup["name"],
-    Record<string, string[]>
-> = {
+const chipColors: ChipColors = {
     urgency: {
         now: ["bg-orange-600", "text-white", "border-orange-600"],
         soon: ["bg-orange-200", "border-orange-800", "text-orange-950"],
@@ -20,5 +17,11 @@ export const chipColors: Record<
         idea: ["bg-mauve-100", "border-mauve-400", "text-mauve-800"],
         question: ["bg-mauve-200", "border-mauve-500", "text-mauve-900"],
     },
-    decision: {},
 };
+
+export function chipClasses<K extends keyof AxisValues>(
+    name: K,
+    value: AxisValues[K],
+): string[] {
+    return chipColors[name][value];
+}

@@ -42,4 +42,4 @@ export const DECISION = {
     ],
 } as const satisfies OptionGroup;
 
-export const optionGroupList: OptionGroup[] = [URGENCY, WEIGHT, KIND];
+export const optionGroupList = [URGENCY, WEIGHT, KIND];
