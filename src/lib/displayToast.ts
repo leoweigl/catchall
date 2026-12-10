@@ -7,8 +7,9 @@ export function displayToast(message: string, isErr: boolean) {
     const toastText = document.getElementById("toastText");
     const toastSpace = document.getElementById("toastSpace");
 
-    if (toastText instanceof HTMLSpanElement
-        && toastSpace instanceof HTMLDivElement
+    if (
+        toastText instanceof HTMLSpanElement &&
+        toastSpace instanceof HTMLDivElement
     ) {
         clearTimeout(hideTimer);
         setToastColor(toastSpace, toastText, isErr);

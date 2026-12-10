@@ -15,7 +15,7 @@ export function captureArea(): HTMLLabelElement {
     `;
 
     span.textContent = "Your thoughts";
-    span.className = "sr-only"
+    span.className = "sr-only";
 
     label.append(captureArea);
     label.append(span);

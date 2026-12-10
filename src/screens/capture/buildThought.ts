@@ -10,13 +10,13 @@ export function buildThought(data: FormData): Thought {
     if (typeof text !== "string" || text.trim().length === 0) {
         throw new Error("Thought can't be empty.");
     }
-    
+
     return {
         id: crypto.randomUUID(),
         text: text,
         createdAt: Date.now(),
         urgency: isUrgency(urgency) ? urgency : undefined,
         weight: isWeight(weight) ? weight : undefined,
-        kind: isKind(kind) ? kind : undefined
+        kind: isKind(kind) ? kind : undefined,
     };
 }

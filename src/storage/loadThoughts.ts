@@ -16,6 +16,6 @@ export function loadThoughts(): Thought[] {
             throw new Error("Loaded data is invalid");
         }
     }
-    
+
     return thoughts;
 }

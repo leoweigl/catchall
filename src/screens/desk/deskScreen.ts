@@ -27,13 +27,13 @@ export function deskScreen(): HTMLDivElement {
     deskScreen.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
 
-        const button = event.target.closest("[data-id]")
+        const button = event.target.closest("[data-id]");
         if (!(button instanceof HTMLElement)) return;
 
         const entry = button.closest("li");
         if (entry?.classList.contains("line-through")) return;
 
-        const currentThought = thoughts.find(t => t.id === button.dataset.id);
+        const currentThought = thoughts.find((t) => t.id === button.dataset.id);
 
         if (currentThought === undefined) {
             displayError(new Error("Thought not found"));
@@ -49,8 +49,11 @@ export function deskScreen(): HTMLDivElement {
     function render() {
         thoughts = loadThoughts();
 
-        const lists = DESK_DECISIONS.map(dD =>
-            deskList(dD, filterUnclosedThoughts(filterByDecision(thoughts, dD)))
+        const lists = DESK_DECISIONS.map((dD) =>
+            deskList(
+                dD,
+                filterUnclosedThoughts(filterByDecision(thoughts, dD)),
+            ),
         );
 
         listContainer.replaceChildren(...lists);

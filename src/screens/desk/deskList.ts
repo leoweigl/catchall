@@ -4,10 +4,15 @@ import { emptyThoughtInfo } from "../../components/emptyThoughtInfo";
 import type { DeskDecision, Thought } from "../../types";
 import { listHeading } from "./listHeading";
 
-export function deskList(option: DeskDecision, thoughts: Thought[]): HTMLElement {
+export function deskList(
+    option: DeskDecision,
+    thoughts: Thought[],
+): HTMLElement {
     const deskList = document.createElement("section");
 
-    let optionText = DECISION.optionValues.find(oV => oV.value === option)?.text;
+    let optionText = DECISION.optionValues.find(
+        (oV) => oV.value === option,
+    )?.text;
 
     deskList.className = `
         flex flex-col gap-2
@@ -23,13 +28,13 @@ export function deskList(option: DeskDecision, thoughts: Thought[]): HTMLElement
     `;
 
     if (thoughts.length === 0) {
-        const info = emptyThoughtInfo(`No '${optionText}'-Thought left.`)
+        const info = emptyThoughtInfo(`No '${optionText}'-Thought left.`);
         info.classList.add("mt-1");
         deskList.append(info);
         return deskList;
     }
 
-    thoughts.forEach(t => {
+    thoughts.forEach((t) => {
         const entry = document.createElement("li");
         entry.className = `
             flex gap-1

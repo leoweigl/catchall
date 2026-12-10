@@ -20,7 +20,7 @@ export function archiveList(thoughts: ClosedThought[]): HTMLElement {
         return archiveList;
     }
 
-    thoughts.forEach(t => {
+    thoughts.forEach((t) => {
         const entry = document.createElement("li");
         entry.className = `
             flex gap-1

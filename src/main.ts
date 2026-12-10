@@ -1,15 +1,21 @@
-import './style.css'
+import "./style.css";
 
-import { toastSpace } from './components/toastSpace';
-import { header } from './components/header';
-import { navButton } from './components/navButton';
-import { REVIEW_ROUTE, CAPTURE_ROUTE, DESK_ROUTE, routes, ARCHIVE_ROUTE } from './data/routes';
-import { reviewScreen } from './screens/review/reviewScreen';
-import { captureScreen } from './screens/capture/captureScreen';
-import { deskScreen } from './screens/desk/deskScreen';
-import { navContainer } from './components/navContainer';
-import '@fontsource-variable/source-sans-3';
-import { archiveScreen } from './screens/archive/archiveScreen';
+import { toastSpace } from "./components/toastSpace";
+import { header } from "./components/header";
+import { navButton } from "./components/navButton";
+import {
+    REVIEW_ROUTE,
+    CAPTURE_ROUTE,
+    DESK_ROUTE,
+    routes,
+    ARCHIVE_ROUTE,
+} from "./data/routes";
+import { reviewScreen } from "./screens/review/reviewScreen";
+import { captureScreen } from "./screens/capture/captureScreen";
+import { deskScreen } from "./screens/desk/deskScreen";
+import { navContainer } from "./components/navContainer";
+import "@fontsource-variable/source-sans-3";
+import { archiveScreen } from "./screens/archive/archiveScreen";
 
 const body = document.body;
 const shell = document.createElement("div");
@@ -19,7 +25,7 @@ const navGroup = navContainer();
 const main = document.createElement("main");
 const appHeader = header();
 
-const navs = routes.map(r => {
+const navs = routes.map((r) => {
     const nav = navButton();
     nav.href = r.hash;
     nav.textContent = r.text;
@@ -35,7 +41,7 @@ function switchView() {
     const hash = location.hash || CAPTURE_ROUTE.hash;
     const navLinks = document.querySelectorAll<HTMLAnchorElement>("nav a");
 
-    navLinks.forEach(l => {
+    navLinks.forEach((l) => {
         if (hash === l.hash) {
             l.ariaCurrent = "page";
         } else {

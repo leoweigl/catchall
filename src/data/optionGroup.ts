@@ -7,7 +7,7 @@ export const URGENCY = {
         { value: "now", text: "Now" },
         { value: "soon", text: "Soon" },
         { value: "someday", text: "Someday" },
-    ]
+    ],
 } as const satisfies OptionGroup;
 
 export const WEIGHT = {
@@ -16,8 +16,8 @@ export const WEIGHT = {
     optionValues: [
         { value: "heavy", text: "Heavy" },
         { value: "medium", text: "On my mind" },
-        { value: "light", text: "No big deal" }
-    ]
+        { value: "light", text: "No big deal" },
+    ],
 } as const satisfies OptionGroup;
 
 export const KIND = {
@@ -27,8 +27,8 @@ export const KIND = {
         { value: "idea", text: "Idea" },
         { value: "worry", text: "Worry" },
         { value: "reminder", text: "Reminder" },
-        { value: "question", text: "Question" }
-    ]
+        { value: "question", text: "Question" },
+    ],
 } as const satisfies OptionGroup;
 
 export const DECISION = {
@@ -38,8 +38,8 @@ export const DECISION = {
         { value: "do", text: "To Do" },
         { value: "clarify", text: "Clarify" },
         { value: "release", text: "Release" },
-        { value: "discuss", text: "Discuss" }
-    ]
+        { value: "discuss", text: "Discuss" },
+    ],
 } as const satisfies OptionGroup;
 
 export const optionGroupList: OptionGroup[] = [URGENCY, WEIGHT, KIND];

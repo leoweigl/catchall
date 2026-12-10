@@ -13,8 +13,10 @@ export function archiveScreen(): HTMLDivElement {
     const archiveHeader = screenHeading();
     archiveHeader.textContent = "Archive";
     archiveScreen.append(archiveHeader);
-    
-    archiveScreen.append(archiveList(sortThoughtsByClosed(filterClosedThoughts(thoughts))));
+
+    archiveScreen.append(
+        archiveList(sortThoughtsByClosed(filterClosedThoughts(thoughts))),
+    );
 
     return archiveScreen;
 }

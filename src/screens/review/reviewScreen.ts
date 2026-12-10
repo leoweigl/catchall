@@ -9,14 +9,17 @@ import { thoughtCard } from "./thoughtCard";
 export function reviewScreen(): HTMLDivElement {
     function render() {
         currentThought = nextThought();
-        const next = currentThought === undefined ? emptyThoughtInfo("All thoughts sorted!") : thoughtCard(currentThought);
-        
+        const next =
+            currentThought === undefined
+                ? emptyThoughtInfo("All thoughts sorted!")
+                : thoughtCard(currentThought);
+
         content.replaceWith(next);
         content = next;
     }
 
     const reviewScreen = document.createElement("div");
-    reviewScreen.className = "flex flex-col gap-2"
+    reviewScreen.className = "flex flex-col gap-2";
 
     const reviewHeading = screenHeading();
     reviewHeading.textContent = "Review Thoughts";
@@ -30,14 +33,14 @@ export function reviewScreen(): HTMLDivElement {
     reviewScreen.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
 
-        const button = event.target.closest("[data-decision]")
+        const button = event.target.closest("[data-decision]");
         if (!(button instanceof HTMLElement)) return;
 
         const decision = button.dataset.decision;
         if (!isDecision(decision)) return;
 
         if (currentThought === undefined) return;
-        const updated = { ...currentThought, decision}
+        const updated = { ...currentThought, decision };
 
         if (decision === "release") {
             updated.closedAt = Date.now();

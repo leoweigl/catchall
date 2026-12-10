@@ -2,7 +2,7 @@ import { ARCHIVE_ROUTE } from "../data/routes";
 import { menuButton } from "./menuButton";
 
 export function popoverMenu(): HTMLElement {
-    const popover = document.createElement("nav");    
+    const popover = document.createElement("nav");
     popover.className = `
         open:flex items-center flex-col gap-1
         bg-mist-50 opacity-90

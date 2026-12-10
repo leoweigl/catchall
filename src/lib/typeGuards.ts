@@ -1,5 +1,12 @@
 import { DECISION, KIND, URGENCY, WEIGHT } from "../data/optionGroup";
-import type { Kind, OptionGroup, Urgency, Weight, Thought, Decision } from "../types";
+import type {
+    Kind,
+    OptionGroup,
+    Urgency,
+    Weight,
+    Thought,
+    Decision,
+} from "../types";
 
 export function isUrgency(value: unknown): value is Urgency {
     return isOptionValue(value, URGENCY);
@@ -18,7 +25,7 @@ export function isDecision(value: unknown): value is Decision {
 }
 
 function isOptionValue(value: unknown, optionGroup: OptionGroup) {
-    return optionGroup.optionValues.some(o => o.value === value);
+    return optionGroup.optionValues.some((o) => o.value === value);
 }
 
 export function isThoughtList(value: unknown): value is Thought[] {
@@ -62,8 +69,10 @@ function isThought(value: unknown): value is Thought {
         return false;
     }
 
-    if ("closedAt" in value
-        && (typeof value.closedAt !== "number" || !("decision" in value))) {
+    if (
+        "closedAt" in value &&
+        (typeof value.closedAt !== "number" || !("decision" in value))
+    ) {
         return false;
     }
 

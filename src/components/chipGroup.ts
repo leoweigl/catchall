@@ -1,29 +1,32 @@
 import type { OptionGroup } from "../types";
 
-export function chipGroup(optionGroup: OptionGroup, form: HTMLFormElement): HTMLFieldSetElement {
-  let lastChecked: string | null = null;
-  const fieldset = document.createElement("fieldset");
-  fieldset.className = "min-w-0";
+export function chipGroup(
+    optionGroup: OptionGroup,
+    form: HTMLFormElement,
+): HTMLFieldSetElement {
+    let lastChecked: string | null = null;
+    const fieldset = document.createElement("fieldset");
+    fieldset.className = "min-w-0";
 
-  const optionTitle = document.createElement("legend");
-  optionTitle. className = `
+    const optionTitle = document.createElement("legend");
+    optionTitle.className = `
     font-semibold text-lg
     md:text-xl
     mb-1 mt-2
   `;
-  optionTitle.textContent = optionGroup.title;
+    optionTitle.textContent = optionGroup.title;
 
-  const optionDiv = document.createElement("div");
-  optionDiv.className = "flex gap-2 items-center flex-wrap";
+    const optionDiv = document.createElement("div");
+    optionDiv.className = "flex gap-2 items-center flex-wrap";
 
-  fieldset.append(optionTitle);
-  fieldset.append(optionDiv);
+    fieldset.append(optionTitle);
+    fieldset.append(optionDiv);
 
-  optionGroup.optionValues.forEach((option) => {
-    const label = document.createElement("label");
-    const chip = document.createElement("input");
+    optionGroup.optionValues.forEach((option) => {
+        const label = document.createElement("label");
+        const chip = document.createElement("input");
 
-    label.className = `
+        label.className = `
       duration-75
       flex items-center
       text-lg
@@ -37,30 +40,30 @@ export function chipGroup(optionGroup: OptionGroup, form: HTMLFormElement): HTML
       has-focus-visible:ring-2
       has-focus-visible:ring-orange-600
     `;
-    label.textContent = option.text;
+        label.textContent = option.text;
 
-    chip.id = option.value;
-    chip.className = "sr-only";
-    chip.type = "radio";
-    chip.name = optionGroup.name;
-    chip.value = option.value;
+        chip.id = option.value;
+        chip.className = "sr-only";
+        chip.type = "radio";
+        chip.name = optionGroup.name;
+        chip.value = option.value;
 
-    chip.addEventListener("click", () => {
-      if (lastChecked === chip.value) {
-        chip.checked = false;
-        lastChecked = null;
-      } else {
-        lastChecked = chip.value;
-      }
+        chip.addEventListener("click", () => {
+            if (lastChecked === chip.value) {
+                chip.checked = false;
+                lastChecked = null;
+            } else {
+                lastChecked = chip.value;
+            }
+        });
+
+        optionDiv.append(label);
+        label.append(chip);
     });
 
-    optionDiv.append(label);
-    label.append(chip);
-  });
+    form.addEventListener("reset", () => {
+        lastChecked = null;
+    });
 
-  form.addEventListener("reset", () => {
-    lastChecked = null;
-  });
-
-  return fieldset;
+    return fieldset;
 }
