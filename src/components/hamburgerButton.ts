@@ -5,9 +5,9 @@ export function hamburgerButton(): HTMLButtonElement {
     hamburger.innerHTML = menuIcon;
     hamburger.ariaLabel = "Menu";
     hamburger.className = `
-        size-12
+        size-9 sm:size-10
         flex items-center justify-center
-        *:size-8
+        *:size-7 sm:*:size-8
         -ml-2
         mt-1
         rounded-lg sm:rounded-xl
@@ -18,6 +18,7 @@ export function hamburgerButton(): HTMLButtonElement {
         hover:cursor-pointer
         hover:border-mist-400
         duration-150
+        active:scale-97
     `;
     return hamburger;
 }

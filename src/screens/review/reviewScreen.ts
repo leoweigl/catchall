@@ -1,4 +1,7 @@
 import { emptyThoughtInfo } from "../../components/emptyThoughtInfo";
+import { errorCard } from "../../components/errorCard";
+import { displayError } from "../../lib/displayError";
+import { toErrorMessage } from "../../lib/toErrorMessage";
 import { isDecision } from "../../lib/typeGuards";
 import { updateThought } from "../../storage/updateThought";
 import type { Thought } from "../../types";
@@ -8,12 +11,16 @@ import { thoughtCard } from "./thoughtCard";
 
 export function reviewScreen(): HTMLDivElement {
     function render() {
-        currentThought = nextThought();
-        const next =
-            currentThought === undefined
-                ? emptyThoughtInfo("All thoughts sorted!")
-                : thoughtCard(currentThought);
-
+        let next: HTMLElement;
+        try {
+            currentThought = nextThought();
+            next =
+                currentThought === undefined
+                    ? emptyThoughtInfo("All thoughts sorted!")
+                    : thoughtCard(currentThought);
+        } catch (e) {
+            next = errorCard(toErrorMessage(e));
+        }
         content.replaceWith(next);
         content = next;
     }
@@ -46,7 +53,13 @@ export function reviewScreen(): HTMLDivElement {
             updated.closedAt = Date.now();
         }
 
-        updateThought(updated);
+        try {
+            updateThought(updated);
+        } catch (e) {
+            displayError(e);
+            return;
+        }
+
         render();
     });
 

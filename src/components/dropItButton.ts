@@ -5,7 +5,7 @@ export function dropItButton(): HTMLInputElement {
     dropItButton.value = "Drop it";
     dropItButton.className = `
         mt-3
-        text-xl font-semibold
+        text-xl sm:text-2xl font-semibold
         text-white text-center
         bg-orange-600 rounded-xl
         hover:bg-orange-700

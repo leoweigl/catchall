@@ -14,9 +14,7 @@ export function handleSubmit(event: SubmitEvent) {
             displayToast("Your thought was saved!", false);
             event.currentTarget.reset();
         } catch (err) {
-            if (err instanceof Error) {
-                displayError(err);
-            }
+            displayError(err);
         }
     }
 }

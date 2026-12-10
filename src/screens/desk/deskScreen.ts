@@ -1,7 +1,9 @@
+import { errorCard } from "../../components/errorCard";
 import { DESK_DECISIONS } from "../../data/deskDecisions";
 import { displayError } from "../../lib/displayError";
 import { filterByDecision } from "../../lib/filterByDecision";
 import { filterUnclosedThoughts } from "../../lib/filterUnclosedThoughts";
+import { toErrorMessage } from "../../lib/toErrorMessage";
 import { loadThoughts } from "../../storage/loadThoughts";
 import { updateThought } from "../../storage/updateThought";
 import type { Thought } from "../../types";
@@ -40,14 +42,23 @@ export function deskScreen(): HTMLDivElement {
             return;
         }
 
-        updateThought({ ...currentThought, closedAt: Date.now() });
-        entry?.classList.add("line-through", "opacity-50");
+        try {
+            updateThought({ ...currentThought, closedAt: Date.now() });
+            entry?.classList.add("line-through", "opacity-50");
 
-        setTimeout(render, 500);
+            setTimeout(render, 500);
+        } catch (e) {
+            displayError(e);
+        }
     });
 
     function render() {
-        thoughts = loadThoughts();
+        try {
+            thoughts = loadThoughts();
+        } catch (e) {
+            listContainer.replaceChildren(errorCard(toErrorMessage(e)));
+            return;
+        }
 
         const lists = DESK_DECISIONS.map((dD) =>
             deskList(

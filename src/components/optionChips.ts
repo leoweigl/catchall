@@ -15,12 +15,13 @@ export function optionChips(thought: Thought): HTMLDivElement {
             const chip = document.createElement("span");
             const option = thought[oG.name];
             chip.className = `
-        rounded-2xl
-        px-3 py-1
-        leading-tight
-        flex items-center
-        border
-      `;
+                sm:text-lg text-base
+                rounded-2xl
+                px-3 py-1
+                leading-tight
+                flex items-center
+                border
+            `;
 
             if (option !== undefined) {
                 chip.classList.add(...chipColors[oG.name][option]);

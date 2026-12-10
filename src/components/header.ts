@@ -8,13 +8,13 @@ export function header(): HTMLElement {
         pb-3 sm:pb-1
         pt-1
         gap-1
-        sm:mt-2
+        mt-2
         border-b-2 border-mist-600
     `;
 
     const leftHeadContainer = document.createElement("div");
     leftHeadContainer.className = `
-        flex items-center sm:gap-1
+        flex items-center gap-2
     `;
 
     const heading = document.createElement("h1");

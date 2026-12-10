@@ -5,10 +5,10 @@ export function popoverMenu(): HTMLElement {
     const popover = document.createElement("nav");
     popover.className = `
         open:flex items-center flex-col gap-1
-        bg-mist-50 opacity-90
-        px-2 py-2
-        rounded-xl sm:rounded-2xl
-        shadow-md shadow-mist-400
+        bg-mist-50 opacity-95
+        px-1 py-1
+        rounded-xl
+        shadow-md shadow-mist-700
         border-2 border-mist-700
         inset-auto
         [position-area:bottom_span-right]

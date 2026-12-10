@@ -16,6 +16,8 @@ import { deskScreen } from "./screens/desk/deskScreen";
 import { navContainer } from "./components/navContainer";
 import "@fontsource-variable/source-sans-3";
 import { archiveScreen } from "./screens/archive/archiveScreen";
+import { errorScreen } from "./screens/errorScreen";
+import { toErrorMessage } from "./lib/toErrorMessage";
 
 const body = document.body;
 const shell = document.createElement("div");
@@ -49,22 +51,26 @@ function switchView() {
         }
     });
 
-    switch (hash) {
-        case REVIEW_ROUTE.hash:
-            main.replaceChildren(reviewScreen());
-            break;
-        case CAPTURE_ROUTE.hash:
-            main.replaceChildren(captureScreen());
-            break;
-        case DESK_ROUTE.hash:
-            main.replaceChildren(deskScreen());
-            break;
-        case ARCHIVE_ROUTE.hash:
-            main.replaceChildren(archiveScreen());
-            break;
-        default:
-            location.hash = CAPTURE_ROUTE.hash;
-            break;
+    try {
+        switch (hash) {
+            case REVIEW_ROUTE.hash:
+                main.replaceChildren(reviewScreen());
+                break;
+            case CAPTURE_ROUTE.hash:
+                main.replaceChildren(captureScreen());
+                break;
+            case DESK_ROUTE.hash:
+                main.replaceChildren(deskScreen());
+                break;
+            case ARCHIVE_ROUTE.hash:
+                main.replaceChildren(archiveScreen());
+                break;
+            default:
+                location.hash = CAPTURE_ROUTE.hash;
+                break;
+        }
+    } catch (e) {
+        main.replaceChildren(errorScreen(toErrorMessage(e)));
     }
 }
 

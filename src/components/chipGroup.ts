@@ -10,14 +10,17 @@ export function chipGroup(
 
     const optionTitle = document.createElement("legend");
     optionTitle.className = `
-    font-semibold text-lg
+    font-semibold text-lg sm:text-xl
     md:text-xl
     mb-1 mt-2
   `;
     optionTitle.textContent = optionGroup.title;
 
     const optionDiv = document.createElement("div");
-    optionDiv.className = "flex gap-2 items-center flex-wrap";
+    optionDiv.className = `
+        flex flex-wrap items-center
+        gap-2 sm:gap-3
+    `;
 
     fieldset.append(optionTitle);
     fieldset.append(optionDiv);
@@ -27,19 +30,21 @@ export function chipGroup(
         const chip = document.createElement("input");
 
         label.className = `
-      duration-75
-      flex items-center
-      text-lg
-      px-3 py-1
-      rounded-xl bg-mist-300
-      drop-shadow-sm drop-shadow-mist-500
-      hover:bg-mist-400
-      hover:cursor-pointer
-      has-checked:bg-mist-700
-      has-checked:text-mist-50
-      has-focus-visible:ring-2
-      has-focus-visible:ring-orange-600
-    `;
+            duration-75
+            flex items-center
+            text-lg sm:text-xl
+            sm:px-3 px-2
+            sm:pt-1 pt-0.5
+            pb-0.5
+            sm:rounded-xl rounded-lg bg-mist-300
+            drop-shadow-sm drop-shadow-mist-500
+            hover:bg-mist-400
+            hover:cursor-pointer
+            has-checked:bg-mist-700
+            has-checked:text-mist-50
+            has-focus-visible:ring-2
+            has-focus-visible:ring-orange-600
+        `;
         label.textContent = option.text;
 
         chip.id = option.value;

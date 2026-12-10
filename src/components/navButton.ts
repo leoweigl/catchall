@@ -14,6 +14,7 @@ export function navButton(): HTMLAnchorElement {
         hover:drop-shadow-sm
         drop-shadow-mist-300/50
         duration-150
+        active:scale-97
         aria-[current=page]:text-orange-900
         aria-[current=page]:bg-orange-50
         aria-[current=page]:pointer-events-none
