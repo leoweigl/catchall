@@ -1,11 +1,10 @@
 import { screenHeading } from "./screenHeading";
 
 export function errorScreen(text: string): HTMLDivElement {
-    const errorScreen = document.createElement("div");
-    errorScreen.className = "flex items-center justify-center gap-2";
+    const error = document.createElement("div");
+    error.className = "flex items-center justify-center gap-2";
 
-    const errorHeading = screenHeading();
-    errorHeading.textContent = text;
+    const errorHeading = screenHeading(text);
     errorHeading.classList.add(
         "text-rose-900",
         "rounded-3xl",
@@ -15,7 +14,7 @@ export function errorScreen(text: string): HTMLDivElement {
         "border-2",
     );
 
-    errorScreen.append(errorHeading);
+    error.append(errorHeading);
 
-    return errorScreen;
+    return error;
 }

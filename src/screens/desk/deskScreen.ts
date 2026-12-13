@@ -8,26 +8,21 @@ import { toErrorMessage } from "../../lib/toErrorMessage";
 import { loadThoughts } from "../../storage/loadThoughts";
 import { updateThought } from "../../storage/updateThought";
 import type { Thought } from "../../types";
-import { screenHeading } from "../screenHeading";
 import { deskList } from "./deskList";
+import { screenShell } from "../screenShell";
 
 export function deskScreen(): HTMLDivElement {
     let thoughts: Thought[] = [];
 
-    const deskScreen = document.createElement("div");
-    deskScreen.className = "flex flex-col gap-2";
-
-    const deskHeading = screenHeading();
-    deskHeading.textContent = uiTexts.desk.heading;
-    deskScreen.append(deskHeading);
+    const desk = screenShell(uiTexts.desk.heading);
 
     const listContainer = document.createElement("div");
     listContainer.className = "flex flex-col gap-2";
-    deskScreen.append(listContainer);
+    desk.append(listContainer);
 
     render();
 
-    deskScreen.addEventListener("click", (event) => {
+    desk.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
 
         const button = event.target.closest("[data-id]");
@@ -71,5 +66,5 @@ export function deskScreen(): HTMLDivElement {
         listContainer.replaceChildren(...lists);
     }
 
-    return deskScreen;
+    return desk;
 }

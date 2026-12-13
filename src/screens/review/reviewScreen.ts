@@ -6,9 +6,9 @@ import { toErrorMessage } from "../../lib/toErrorMessage";
 import { isDecision } from "../../lib/typeGuards";
 import { updateThought } from "../../storage/updateThought";
 import type { Thought } from "../../types";
-import { screenHeading } from "../screenHeading";
 import { nextThought } from "./nextThought";
 import { thoughtCard } from "./thoughtCard";
+import { screenShell } from "../screenShell";
 
 export function reviewScreen(): HTMLDivElement {
     function render() {
@@ -26,19 +26,15 @@ export function reviewScreen(): HTMLDivElement {
         content = next;
     }
 
-    const reviewScreen = document.createElement("div");
-    reviewScreen.className = "flex flex-col gap-2";
-
-    const reviewHeading = screenHeading();
-    reviewHeading.textContent = uiTexts.review.heading;
+    const review = screenShell(uiTexts.review.heading);
 
     let currentThought: Thought | undefined;
     let content: HTMLElement = document.createElement("div");
 
-    reviewScreen.append(reviewHeading, content);
+    review.append(content);
     render();
 
-    reviewScreen.addEventListener("click", (event) => {
+    review.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
 
         const button = event.target.closest("[data-decision]");
@@ -64,5 +60,5 @@ export function reviewScreen(): HTMLDivElement {
         render();
     });
 
-    return reviewScreen;
+    return review;
 }
