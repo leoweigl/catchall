@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { filterClosedThoughts } from "../../lib/filterClosedThoughts";
 import { loadThoughts } from "../../storage/loadThoughts";
 import { screenHeading } from "../screenHeading";
@@ -11,7 +12,7 @@ export function archiveScreen(): HTMLDivElement {
     archiveScreen.className = "flex flex-col gap-2";
 
     const archiveHeader = screenHeading();
-    archiveHeader.textContent = "Archive";
+    archiveHeader.textContent = uiTexts.archive.heading;
     archiveScreen.append(archiveHeader);
 
     archiveScreen.append(

@@ -1,3 +1,4 @@
+import { uiTexts } from "../data/uiTexts";
 import { isThoughtList } from "../lib/typeGuards";
 import type { Thought } from "../types";
 import { STORAGE_KEY } from "./storageKey";
@@ -13,7 +14,7 @@ export function loadThoughts(): Thought[] {
         if (isThoughtList(parsed)) {
             thoughts = parsed;
         } else {
-            throw new Error("Loaded data is invalid");
+            throw new Error(uiTexts.errors.invalidData);
         }
     }
 

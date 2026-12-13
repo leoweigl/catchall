@@ -1,3 +1,4 @@
+import { uiTexts } from "../data/uiTexts";
 import { hamburgerButton } from "./hamburgerButton";
 import { popoverMenu } from "./popoverMenu";
 
@@ -18,7 +19,7 @@ export function header(): HTMLElement {
     `;
 
     const heading = document.createElement("h1");
-    heading.textContent = "catchall";
+    heading.textContent = uiTexts.app.title;
     heading.className = "text-3xl sm:text-4xl font-bold";
 
     const hamburgerMenuButton = hamburgerButton();

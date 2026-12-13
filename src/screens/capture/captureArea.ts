@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 export function captureArea(): HTMLLabelElement {
     const label = document.createElement("label");
     const captureArea = document.createElement("textarea");
@@ -5,7 +6,7 @@ export function captureArea(): HTMLLabelElement {
 
     captureArea.id = "captureArea";
     captureArea.name = "thought";
-    captureArea.placeholder = "what's on your mind?";
+    captureArea.placeholder = uiTexts.capture.placeholder;
     captureArea.className = `
         resize-none
         drop-shadow-md drop-shadow-mist-400
@@ -15,7 +16,7 @@ export function captureArea(): HTMLLabelElement {
         h-32 sm:h-40
     `;
 
-    span.textContent = "Your thoughts";
+    span.textContent = uiTexts.capture.inputLabel;
     span.className = "sr-only";
 
     label.append(captureArea);

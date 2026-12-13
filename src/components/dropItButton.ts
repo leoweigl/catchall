@@ -1,8 +1,9 @@
+import { uiTexts } from "../data/uiTexts";
 export function dropItButton(): HTMLInputElement {
     const dropItButton = document.createElement("input");
     dropItButton.id = "dropItButton";
     dropItButton.type = "submit";
-    dropItButton.value = "Drop it";
+    dropItButton.value = uiTexts.capture.submit;
     dropItButton.className = `
         mt-3
         text-xl sm:text-2xl font-semibold

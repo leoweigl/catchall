@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { reviewButtons } from "./reviewButtons";
 
 export function decisionContainer(): HTMLDivElement {
@@ -12,8 +13,7 @@ export function decisionContainer(): HTMLDivElement {
     `;
 
     const decisionQuestion = document.createElement("p");
-    decisionQuestion.textContent =
-        "How do you want to proceed with this thought?";
+    decisionQuestion.textContent = uiTexts.review.question;
     decisionQuestion.className = `
         text-lg sm:text-xl
         font-semibold

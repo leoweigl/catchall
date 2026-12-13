@@ -1,9 +1,9 @@
+import { uiTexts } from "../data/uiTexts";
 import { valueLabel } from "../data/valueLabels";
 import type { AxisValues, LabelValues } from "../types";
 
 export function chipGroup<K extends keyof AxisValues>(
     optionGroup: {
-        title: string;
         name: K;
         optionValues: readonly LabelValues[K][];
     },
@@ -19,7 +19,7 @@ export function chipGroup<K extends keyof AxisValues>(
     md:text-xl
     mb-1 mt-2
   `;
-    optionTitle.textContent = optionGroup.title;
+    optionTitle.textContent = uiTexts.capture.axisTitles[optionGroup.name];
 
     const optionDiv = document.createElement("div");
     optionDiv.className = `

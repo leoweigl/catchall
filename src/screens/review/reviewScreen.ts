@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { emptyThoughtInfo } from "../../components/emptyThoughtInfo";
 import { errorCard } from "../../components/errorCard";
 import { displayError } from "../../lib/displayError";
@@ -16,7 +17,7 @@ export function reviewScreen(): HTMLDivElement {
             currentThought = nextThought();
             next =
                 currentThought === undefined
-                    ? emptyThoughtInfo("All thoughts sorted!")
+                    ? emptyThoughtInfo(uiTexts.review.empty)
                     : thoughtCard(currentThought);
         } catch (e) {
             next = errorCard(toErrorMessage(e));
@@ -29,7 +30,7 @@ export function reviewScreen(): HTMLDivElement {
     reviewScreen.className = "flex flex-col gap-2";
 
     const reviewHeading = screenHeading();
-    reviewHeading.textContent = "Review Thoughts";
+    reviewHeading.textContent = uiTexts.review.heading;
 
     let currentThought: Thought | undefined;
     let content: HTMLElement = document.createElement("div");

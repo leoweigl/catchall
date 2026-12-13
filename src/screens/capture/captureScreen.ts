@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { screenHeading } from "../screenHeading";
 import { captureForm } from "./captureForm";
 
@@ -6,7 +7,7 @@ export function captureScreen(): HTMLDivElement {
     captureContainer.className = "flex flex-col gap-2";
 
     const captureHeader = screenHeading();
-    captureHeader.textContent = "Capture Thoughts";
+    captureHeader.textContent = uiTexts.capture.heading;
 
     captureContainer.append(captureHeader);
     captureContainer.append(captureForm());

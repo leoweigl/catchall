@@ -1,3 +1,4 @@
+import { uiTexts } from "../data/uiTexts";
 import { setToastColor } from "./setToastColor";
 import { setVisible } from "./setVisible";
 
@@ -14,7 +15,7 @@ export function displayToast(message: string, isErr: boolean) {
         clearTimeout(hideTimer);
         setToastColor(toastSpace, toastText, isErr);
         setVisible(toastSpace, true);
-        toastText.textContent = (isErr ? "Error: " : "") + message;
+        toastText.textContent = (isErr ? uiTexts.errors.prefix : "") + message;
         hideTimer = setTimeout(() => {
             setVisible(toastSpace, false);
         }, 4000);

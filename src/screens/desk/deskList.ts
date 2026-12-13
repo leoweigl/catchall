@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { optionChips } from "../../components/optionChips";
 import { valueLabel } from "../../data/valueLabels";
 import { emptyThoughtInfo } from "../../components/emptyThoughtInfo";
@@ -26,7 +27,7 @@ export function deskList(
     `;
 
     if (thoughts.length === 0) {
-        const info = emptyThoughtInfo(`No '${optionText}'-Thought left.`);
+        const info = emptyThoughtInfo(uiTexts.desk.empty(optionText));
         info.classList.add("mt-1");
         deskList.append(info);
         return deskList;
@@ -78,7 +79,7 @@ export function deskList(
         `;
         button.dataset.id = t.id;
         // button.dataset.
-        button.ariaLabel = `markAsDone: ${t.text}`;
+        button.ariaLabel = uiTexts.desk.markAsDone(t.text);
         card.append(title, chips);
         entry.append(card, button);
         list.append(entry);

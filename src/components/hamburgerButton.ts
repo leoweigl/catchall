@@ -1,9 +1,10 @@
+import { uiTexts } from "../data/uiTexts";
 import menuIcon from "../assets/menu.svg?raw";
 
 export function hamburgerButton(): HTMLButtonElement {
     const hamburger = document.createElement("button");
     hamburger.innerHTML = menuIcon;
-    hamburger.ariaLabel = "Menu";
+    hamburger.ariaLabel = uiTexts.app.menu;
     hamburger.className = `
         size-9 sm:size-10
         flex items-center justify-center

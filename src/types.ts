@@ -1,7 +1,6 @@
 import type { URGENCY, WEIGHT, KIND, DECISION } from "./data/optionGroup";
 
 export type OptionGroup = {
-    title: string;
     name: Name;
     optionValues: readonly string[];
 };

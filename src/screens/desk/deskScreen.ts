@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { errorCard } from "../../components/errorCard";
 import { DESK_DECISIONS } from "../../data/deskDecisions";
 import { displayError } from "../../lib/displayError";
@@ -17,7 +18,7 @@ export function deskScreen(): HTMLDivElement {
     deskScreen.className = "flex flex-col gap-2";
 
     const deskHeading = screenHeading();
-    deskHeading.textContent = "Desk";
+    deskHeading.textContent = uiTexts.desk.heading;
     deskScreen.append(deskHeading);
 
     const listContainer = document.createElement("div");
@@ -38,7 +39,7 @@ export function deskScreen(): HTMLDivElement {
         const currentThought = thoughts.find((t) => t.id === button.dataset.id);
 
         if (currentThought === undefined) {
-            displayError(new Error("Thought not found"));
+            displayError(new Error(uiTexts.errors.notFound));
             return;
         }
 

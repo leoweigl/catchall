@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { isKind, isUrgency, isWeight } from "../../lib/typeGuards";
 import type { Thought } from "../../types";
 
@@ -8,7 +9,7 @@ export function buildThought(data: FormData): Thought {
     const kind = data.get("kind");
 
     if (typeof text !== "string" || text.trim().length === 0) {
-        throw new Error("Thought can't be empty.");
+        throw new Error(uiTexts.errors.emptyThought);
     }
 
     return {

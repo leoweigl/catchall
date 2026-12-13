@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { emptyThoughtInfo } from "../../components/emptyThoughtInfo";
 import type { ClosedThought } from "../../types";
 
@@ -14,7 +15,7 @@ export function archiveList(thoughts: ClosedThought[]): HTMLElement {
     `;
 
     if (thoughts.length === 0) {
-        const info = emptyThoughtInfo("No thoughts archived.");
+        const info = emptyThoughtInfo(uiTexts.archive.empty);
         info.classList.add("mt-1");
         archiveList.append(info);
         return archiveList;
@@ -50,7 +51,9 @@ export function archiveList(thoughts: ClosedThought[]): HTMLElement {
 
         const date = new Date(t.closedAt);
         const subtitle = document.createElement("span");
-        subtitle.textContent = `Done on ${date.toLocaleDateString()}`;
+        subtitle.textContent = uiTexts.archive.doneOn(
+            date.toLocaleDateString(),
+        );
         subtitle.className = `
             sm:text-lg text-base
             shrink-0

@@ -1,3 +1,4 @@
+import { uiTexts } from "../../data/uiTexts";
 import { buildThought } from "./buildThought";
 import { saveNewThought } from "../../storage/saveNewThought";
 import { displayError } from "../../lib/displayError";
@@ -11,7 +12,7 @@ export function handleSubmit(event: SubmitEvent) {
         try {
             const thought = buildThought(data);
             saveNewThought(thought);
-            displayToast("Your thought was saved!", false);
+            displayToast(uiTexts.capture.saved, false);
             event.currentTarget.reset();
         } catch (err) {
             displayError(err);
