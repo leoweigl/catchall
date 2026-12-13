@@ -1,11 +1,6 @@
-import type { DeskDecision } from "../../types";
-
-export function listHeading(
-    optionText: string | undefined,
-    option: DeskDecision,
-) {
+export function listHeading(optionText: string) {
     const heading = document.createElement("h3");
-    heading.textContent = optionText === undefined ? option : optionText;
+    heading.textContent = optionText;
     heading.className = `
         sm:text-2xl sm:font-bold
         text-xl font-semibold

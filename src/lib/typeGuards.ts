@@ -25,7 +25,7 @@ export function isDecision(value: unknown): value is Decision {
 }
 
 function isOptionValue(value: unknown, optionGroup: OptionGroup) {
-    return optionGroup.optionValues.some((o) => o.value === value);
+    return optionGroup.optionValues.some((o) => o === value);
 }
 
 export function isThoughtList(value: unknown): value is Thought[] {

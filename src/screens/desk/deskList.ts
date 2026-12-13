@@ -1,5 +1,5 @@
 import { optionChips } from "../../components/optionChips";
-import { DECISION } from "../../data/optionGroup";
+import { valueLabel } from "../../data/valueLabels";
 import { emptyThoughtInfo } from "../../components/emptyThoughtInfo";
 import type { DeskDecision, Thought } from "../../types";
 import { listHeading } from "./listHeading";
@@ -10,16 +10,14 @@ export function deskList(
 ): HTMLElement {
     const deskList = document.createElement("section");
 
-    let optionText = DECISION.optionValues.find(
-        (oV) => oV.value === option,
-    )?.text;
+    const optionText = valueLabel("decision", option);
 
     deskList.className = `
         flex flex-col gap-2
         py-2
     `;
 
-    deskList.append(listHeading(optionText, option));
+    deskList.append(listHeading(optionText));
 
     const list = document.createElement("ul");
     list.className = `

@@ -1,4 +1,5 @@
 import { DECISION } from "../../data/optionGroup";
+import { valueLabel } from "../../data/valueLabels";
 import { reviewButton } from "./reviewButton";
 
 export function reviewButtons(): HTMLDivElement {
@@ -12,8 +13,8 @@ export function reviewButtons(): HTMLDivElement {
 
     DECISION.optionValues.forEach((d) => {
         const button = reviewButton();
-        button.textContent = d.text;
-        button.dataset.decision = d.value;
+        button.textContent = valueLabel("decision", d);
+        button.dataset.decision = d;
 
         reviewButtons.append(button);
     });

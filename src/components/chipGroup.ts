@@ -1,7 +1,12 @@
-import type { OptionGroup } from "../types";
+import { valueLabel } from "../data/valueLabels";
+import type { AxisValues, LabelValues } from "../types";
 
-export function chipGroup(
-    optionGroup: OptionGroup,
+export function chipGroup<K extends keyof AxisValues>(
+    optionGroup: {
+        title: string;
+        name: K;
+        optionValues: readonly LabelValues[K][];
+    },
     form: HTMLFormElement,
 ): HTMLFieldSetElement {
     let lastChecked: string | null = null;
@@ -45,13 +50,13 @@ export function chipGroup(
             has-focus-visible:ring-2
             has-focus-visible:ring-orange-600
         `;
-        label.textContent = option.text;
+        label.textContent = valueLabel(optionGroup.name, option);
 
-        chip.id = option.value;
+        chip.id = option;
         chip.className = "sr-only";
         chip.type = "radio";
         chip.name = optionGroup.name;
-        chip.value = option.value;
+        chip.value = option;
 
         chip.addEventListener("click", () => {
             if (lastChecked === chip.value) {

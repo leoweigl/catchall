@@ -1,5 +1,6 @@
 import { chipClasses } from "../data/chipColors";
 import { optionGroupList } from "../data/optionGroup";
+import { valueLabel } from "../data/valueLabels";
 import type { Thought } from "../types";
 
 export function optionChips(thought: Thought): HTMLDivElement {
@@ -7,13 +8,10 @@ export function optionChips(thought: Thought): HTMLDivElement {
     chips.className = "flex flex-wrap items-center justify-center gap-2";
 
     optionGroupList.forEach((oG) => {
-        const chipText = oG.optionValues.find(
-            (oV) => oV.value === thought[oG.name],
-        )?.text;
+        const option = thought[oG.name];
 
-        if (chipText !== undefined) {
+        if (option !== undefined) {
             const chip = document.createElement("span");
-            const option = thought[oG.name];
             chip.className = `
                 sm:text-lg text-base
                 rounded-2xl
@@ -23,11 +21,8 @@ export function optionChips(thought: Thought): HTMLDivElement {
                 border
             `;
 
-            if (option !== undefined) {
-                chip.classList.add(...chipClasses(oG.name, option));
-            }
-
-            chip.textContent = chipText;
+            chip.classList.add(...chipClasses(oG.name, option));
+            chip.textContent = valueLabel(oG.name, option);
             chips.append(chip);
         }
     });
