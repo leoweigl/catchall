@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { uiTexts } from "../../../src/data/uiTexts";
-import { buildThought } from "../../../src/screens/capture/buildThought";
+import { uiTexts } from "../../src/data/uiTexts";
+import { buildThought } from "../../src/thoughts/buildThought";
 
 describe("buildThought", () => {
     beforeEach(() => {

@@ -1,5 +1,5 @@
 import { uiTexts } from "../../data/uiTexts";
-import { buildThought } from "./buildThought";
+import { buildThought } from "../../thoughts/buildThought";
 import { saveNewThought } from "../../storage/saveNewThought";
 import { displayError } from "../../lib/displayError";
 import { displayToast } from "../../lib/displayToast";

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { filterByDecision } from "../../src/lib/filterByDecision";
-import { filterClosedThoughts } from "../../src/lib/filterClosedThoughts";
-import { filterUnclosedThoughts } from "../../src/lib/filterUnclosedThoughts";
-import { filterUndecidedThoughts } from "../../src/lib/filterUndecidedThoughts";
+import {
+    filterByDecision,
+    filterClosedThoughts,
+    filterUnclosedThoughts,
+    filterUndecidedThoughts,
+} from "../../src/thoughts/filters";
 import { ids, makeThought } from "../helpers/makeThought";
 
 const open = makeThought();

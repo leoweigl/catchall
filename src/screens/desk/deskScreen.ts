@@ -2,8 +2,10 @@ import { uiTexts } from "../../data/uiTexts";
 import { errorCard } from "../../components/errorCard";
 import { DESK_DECISIONS } from "../../data/deskDecisions";
 import { displayError } from "../../lib/displayError";
-import { filterByDecision } from "../../lib/filterByDecision";
-import { filterUnclosedThoughts } from "../../lib/filterUnclosedThoughts";
+import {
+    filterByDecision,
+    filterUnclosedThoughts,
+} from "../../thoughts/filters";
 import { toErrorMessage } from "../../lib/toErrorMessage";
 import { loadThoughts } from "../../storage/loadThoughts";
 import { updateThought } from "../../storage/updateThought";

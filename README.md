@@ -88,9 +88,10 @@ The review stack only shows thoughts without a decision, sorted by:
 src/
 ├── components/   reusable UI building blocks (header, chips, toast …)
 ├── data/         values, labels, UI texts, colors, routes
-├── lib/          pure helpers: filters, type guards, error handling
+├── lib/          helpers: type guards, error handling, toasts
 ├── screens/      one folder per screen: capture, review, desk, archive
 ├── storage/      reading and writing thoughts to localStorage
+├── thoughts/     pure logic: build, filter and sort thoughts
 ├── types.ts      shared types, derived from the values in data/
 └── main.ts       entry point and hash routing
 tests/            mirrors src/
@@ -105,6 +106,7 @@ flowchart LR
     values --> ui["components & screens"]
     lookups --> ui
     storage["storage/"] --> ui
+    logic["thoughts/<br/>filter & sort"] --> ui
 ```
 
 ## Getting started

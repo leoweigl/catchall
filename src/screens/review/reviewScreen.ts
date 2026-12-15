@@ -6,7 +6,8 @@ import { toErrorMessage } from "../../lib/toErrorMessage";
 import { isDecision } from "../../lib/typeGuards";
 import { updateThought } from "../../storage/updateThought";
 import type { Thought } from "../../types";
-import { nextThought } from "./nextThought";
+import { loadThoughts } from "../../storage/loadThoughts";
+import { nextThought } from "../../thoughts/nextThought";
 import { thoughtCard } from "./thoughtCard";
 import { screenShell } from "../screenShell";
 
@@ -14,7 +15,7 @@ export function reviewScreen(): HTMLDivElement {
     function render() {
         let next: HTMLElement;
         try {
-            currentThought = nextThought();
+            currentThought = nextThought(loadThoughts());
             next =
                 currentThought === undefined
                     ? emptyThoughtInfo(uiTexts.review.empty)
