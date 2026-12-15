@@ -2,14 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { uiTexts } from "../../../src/data/uiTexts";
 import { buildThought } from "../../../src/screens/capture/buildThought";
 
-function formData(entries: Record<string, string>): FormData {
-    const data = new FormData();
-    for (const [key, value] of Object.entries(entries)) {
-        data.set(key, value);
-    }
-    return data;
-}
-
 describe("buildThought", () => {
     beforeEach(() => {
         vi.useFakeTimers();
@@ -20,20 +12,16 @@ describe("buildThought", () => {
         vi.useRealTimers();
     });
 
-    it("wirft bei fehlendem, leerem oder nur aus Leerzeichen bestehendem Text", () => {
-        for (const data of [
-            formData({}),
-            formData({ thought: "" }),
-            formData({ thought: "   \n " }),
-        ]) {
-            expect(() => buildThought(data)).toThrow(
+    it("wirft bei leerem oder nur aus Leerzeichen bestehendem Text", () => {
+        for (const text of ["", "   \n "]) {
+            expect(() => buildThought({ text })).toThrow(
                 uiTexts.errors.emptyThought,
             );
         }
     });
 
     it("baut einen Gedanken mit id, Text und Zeitstempel", () => {
-        const thought = buildThought(formData({ thought: "Steuer machen" }));
+        const thought = buildThought({ text: "Steuer machen" });
 
         expect(thought.text).toBe("Steuer machen");
         expect(typeof thought.id).toBe("string");
@@ -42,21 +30,19 @@ describe("buildThought", () => {
     });
 
     it("vergibt für jeden Gedanken eine eigene id", () => {
-        const a = buildThought(formData({ thought: "a" }));
-        const b = buildThought(formData({ thought: "b" }));
+        const a = buildThought({ text: "a" });
+        const b = buildThought({ text: "b" });
 
         expect(a.id).not.toBe(b.id);
     });
 
-    it("übernimmt gültige Chip-Werte", () => {
-        const thought = buildThought(
-            formData({
-                thought: "x",
-                urgency: "now",
-                weight: "medium",
-                kind: "worry",
-            }),
-        );
+    it("übernimmt die Chip-Werte aus dem Input", () => {
+        const thought = buildThought({
+            text: "x",
+            urgency: "now",
+            weight: "medium",
+            kind: "worry",
+        });
 
         expect(thought).toMatchObject({
             urgency: "now",
@@ -65,18 +51,15 @@ describe("buildThought", () => {
         });
     });
 
-    it("ignoriert fehlende und ungültige Chip-Werte", () => {
-        const thought = buildThought(
-            formData({ thought: "x", urgency: "heavy", kind: "todo" }),
-        );
+    it("verändert den Input nicht", () => {
+        const input = { text: "x" };
+        buildThought(input);
 
-        expect(thought.urgency).toBeUndefined();
-        expect(thought.weight).toBeUndefined();
-        expect(thought.kind).toBeUndefined();
+        expect(input).toEqual({ text: "x" });
     });
 
     it("setzt weder Entscheidung noch closedAt", () => {
-        const thought = buildThought(formData({ thought: "x" }));
+        const thought = buildThought({ text: "x" });
 
         expect(thought.decision).toBeUndefined();
         expect(thought.closedAt).toBeUndefined();
