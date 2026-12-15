@@ -136,6 +136,7 @@ npm run dev
 
 - [ ] Export & import thoughts as JSON – backup and moving data between devices
 - [ ] Save with Ctrl/Cmd + Enter
+- [ ] Desk: collapse and expand each section by clicking its heading
 - [ ] Archive: tell apart _done_ and _released_ thoughts
 
 ### Later
