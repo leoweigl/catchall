@@ -3,13 +3,7 @@ import "./style.css";
 import { toastSpace } from "./components/toastSpace";
 import { header } from "./components/header";
 import { navButton } from "./components/navButton";
-import {
-    REVIEW_ROUTE,
-    CAPTURE_ROUTE,
-    DESK_ROUTE,
-    routes,
-    ARCHIVE_ROUTE,
-} from "./data/routes";
+import { CAPTURE_ROUTE, type Route, isRoute, NAV_ROUTES } from "./data/routes";
 import { reviewScreen } from "./screens/review/reviewScreen";
 import { captureScreen } from "./screens/capture/captureScreen";
 import { deskScreen } from "./screens/desk/deskScreen";
@@ -18,6 +12,7 @@ import "@fontsource-variable/source-sans-3";
 import { archiveScreen } from "./screens/archive/archiveScreen";
 import { errorScreen } from "./screens/errorScreen";
 import { toErrorMessage } from "./lib/toErrorMessage";
+import { uiTexts } from "./data/uiTexts";
 
 const body = document.body;
 const shell = document.createElement("div");
@@ -27,12 +22,19 @@ const navGroup = navContainer();
 const main = document.createElement("main");
 const appHeader = header();
 
-const navs = routes.map((r) => {
+const navs = NAV_ROUTES.map((r) => {
     const nav = navButton();
     nav.href = r.hash;
-    nav.textContent = r.text;
+    nav.textContent = uiTexts.nav[r.textKey];
     return nav;
 });
+
+const screens: Record<Route, () => HTMLElement> = {
+    "#/capture": captureScreen,
+    "#/archive": archiveScreen,
+    "#/desk": deskScreen,
+    "#/review": reviewScreen,
+};
 
 body.append(shell);
 navGroup.append(...navs);
@@ -43,32 +45,20 @@ function switchView() {
     const hash = location.hash || CAPTURE_ROUTE.hash;
     const navLinks = document.querySelectorAll<HTMLAnchorElement>("nav a");
 
-    navLinks.forEach((l) => {
-        if (hash === l.hash) {
-            l.ariaCurrent = "page";
-        } else {
-            l.ariaCurrent = null;
-        }
-    });
-
     try {
-        switch (hash) {
-            case REVIEW_ROUTE.hash:
-                main.replaceChildren(reviewScreen());
-                break;
-            case CAPTURE_ROUTE.hash:
-                main.replaceChildren(captureScreen());
-                break;
-            case DESK_ROUTE.hash:
-                main.replaceChildren(deskScreen());
-                break;
-            case ARCHIVE_ROUTE.hash:
-                main.replaceChildren(archiveScreen());
-                break;
-            default:
-                location.hash = CAPTURE_ROUTE.hash;
-                break;
+        if (isRoute(hash)) {
+            main.replaceChildren(screens[hash]());
+        } else {
+            location.replace(CAPTURE_ROUTE.hash);
         }
+
+        navLinks.forEach((l) => {
+            if (hash === l.hash) {
+                l.ariaCurrent = "page";
+            } else {
+                l.ariaCurrent = null;
+            }
+        });
     } catch (e) {
         main.replaceChildren(errorScreen(toErrorMessage(e)));
     }

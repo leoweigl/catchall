@@ -1,4 +1,5 @@
 import { ARCHIVE_ROUTE } from "../data/routes";
+import { uiTexts } from "../data/uiTexts";
 import { menuButton } from "./menuButton";
 
 export function popoverMenu(): HTMLElement {
@@ -18,7 +19,7 @@ export function popoverMenu(): HTMLElement {
 
     const archive = menuButton();
     archive.href = ARCHIVE_ROUTE.hash;
-    archive.textContent = ARCHIVE_ROUTE.text;
+    archive.textContent = uiTexts.nav[ARCHIVE_ROUTE.textKey];
 
     popover.append(archive);
 
