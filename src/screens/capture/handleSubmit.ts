@@ -3,6 +3,7 @@ import { buildThought } from "./buildThought";
 import { saveNewThought } from "../../storage/saveNewThought";
 import { displayError } from "../../lib/displayError";
 import { displayToast } from "../../lib/displayToast";
+import { readFormData } from "./readFormData";
 
 export function handleSubmit(event: SubmitEvent) {
     if (event.currentTarget instanceof HTMLFormElement) {
@@ -10,7 +11,7 @@ export function handleSubmit(event: SubmitEvent) {
         const data = new FormData(event.currentTarget);
 
         try {
-            const thought = buildThought(data);
+            const thought = buildThought(readFormData(data));
             saveNewThought(thought);
             displayToast(uiTexts.capture.saved, false);
             event.currentTarget.reset();

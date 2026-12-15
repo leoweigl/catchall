@@ -16,6 +16,10 @@ export type Thought = {
     closedAt?: number;
 };
 
+export type ThoughtInput = Pick<
+    Thought,
+    "text" | "urgency" | "weight" | "kind"
+>;
 export type ClosedThought = Thought & { closedAt: number };
 
 export type Urgency = (typeof URGENCY.optionValues)[number];

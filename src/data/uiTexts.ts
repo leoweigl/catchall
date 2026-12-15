@@ -41,6 +41,8 @@ export const uiTexts = {
     errors: {
         prefix: "Error: ",
         generic: "Something went wrong. Try again later.",
+        formUnreadable:
+            "Couldn't save your thought. Please reload and try again.",
         emptyThought: "Thought can't be empty.",
         notFound: "Thought not found",
         invalidData: "Loaded data is invalid",
