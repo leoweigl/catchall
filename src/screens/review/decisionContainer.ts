@@ -5,9 +5,6 @@ export function decisionContainer(): HTMLDivElement {
     const decisionContainer = document.createElement("div");
     decisionContainer.className = `
         flex flex-col items-center
-        border-2 border-indigo-700
-        shadow-sm
-        bg-orange-100
         rounded-2xl
         py-4 px-4
     `;

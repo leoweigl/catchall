@@ -6,7 +6,7 @@ export function thoughtCard(thought: Thought): HTMLDivElement {
     const thoughtCard = document.createElement("div");
     thoughtCard.className = `
         rounded-2xl
-        bg-orange-50
+        bg-white
         sm:py-6 py-4
         sm:px-6 px-4
         flex flex-col items-center
