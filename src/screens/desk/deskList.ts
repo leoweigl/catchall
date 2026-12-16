@@ -18,7 +18,8 @@ export function deskList(
         py-2
     `;
 
-    deskList.append(listHeading(optionText));
+    const heading = listHeading(optionText);
+    deskList.append(heading);
 
     const list = document.createElement("ul");
     list.className = `
@@ -55,16 +56,16 @@ export function deskList(
 
         const title = document.createElement("span");
         title.textContent = t.text;
+        title.className = `
+            font-semibold
+            sm:text-xl text-lg
+            break-words
+        `;
 
         const chips = optionChips(t);
         chips.className = `
             flex flex-wrap items-start
             flex-row gap-1
-        `;
-
-        title.className = `
-            font-semibold md:text-xl text-xl
-            break-words
         `;
 
         const button = document.createElement("button");
@@ -78,7 +79,6 @@ export function deskList(
             active:scale-98 duration-200
         `;
         button.dataset.id = t.id;
-        // button.dataset.
         button.ariaLabel = uiTexts.desk.markAsDone(t.text);
         card.append(title, chips);
         entry.append(card, button);
@@ -86,6 +86,13 @@ export function deskList(
     });
 
     deskList.append(list);
+
+    heading.addEventListener("click", () => {
+        list.classList.toggle("hidden");
+        const isOpen = heading.ariaExpanded === "true";
+        heading.ariaExpanded = String(!isOpen);
+        list.classList.toggle("hidden", isOpen);
+    });
 
     return deskList;
 }
