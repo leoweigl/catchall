@@ -15,16 +15,16 @@ export function chipGroup<K extends keyof AxisValues>(
 
     const optionTitle = document.createElement("legend");
     optionTitle.className = `
-    font-semibold text-lg sm:text-xl
-    md:text-xl
-    mb-1 mt-2
-  `;
+        font-semibold text-lg sm:text-xl
+        md:text-xl
+        mb-1 mt-2
+    `;
     optionTitle.textContent = uiTexts.capture.axisTitles[optionGroup.name];
 
     const optionDiv = document.createElement("div");
     optionDiv.className = `
         flex flex-wrap items-center
-        gap-2 sm:gap-3
+        gap-2
     `;
 
     fieldset.append(optionTitle);
@@ -35,21 +35,30 @@ export function chipGroup<K extends keyof AxisValues>(
         const chip = document.createElement("input");
 
         label.className = `
-            duration-75
+            duration-150
             flex items-center
             text-lg sm:text-xl
-            sm:px-3 px-2
-            sm:pt-1 pt-0.5
-            pb-0.5
-            sm:rounded-xl rounded-lg bg-mist-300
-            drop-shadow-sm drop-shadow-mist-500
-            hover:bg-mist-400
+            px-3
+            sm:pt-1.5 pt-0.5
+            sm:pb-1 pb-0.5
+            rounded-2xl bg-mist-50
+
+            border-2 border-mist-300
+
+            hover:bg-mist-300
+            hover:border-mist-400
             hover:cursor-pointer
-            has-checked:bg-mist-700
-            has-checked:text-mist-50
+
+            has-checked:bg-indigo-700
+            has-checked:border-indigo-950
+            has-checked:text-white
+            has-checked:drop-shadow-md
+            has-checked:drop-shadow-mist-900/50
+
             has-focus-visible:ring-2
             has-focus-visible:ring-orange-600
         `;
+
         label.textContent = valueLabel(optionGroup.name, option);
 
         chip.id = option;

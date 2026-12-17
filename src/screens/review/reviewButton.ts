@@ -13,11 +13,10 @@ export function reviewButton(): HTMLButtonElement {
         sm:w-56 w-28
         duration-150
         
-        hover:text-white
-        hover:bg-indigo-700
-        hover:border-indigo-700
+        hover:bg-mist-200
+        hover:border-mist-400
         hover:drop-shadow-sm
-        hover:drop-shadow-black/75
+        hover:drop-shadow-black/50
         hover:cursor-pointer
         focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:outline-none
         flex items-center justify-center

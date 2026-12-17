@@ -15,6 +15,18 @@ import { toErrorMessage } from "./lib/toErrorMessage";
 import { uiTexts } from "./data/uiTexts";
 
 const body = document.body;
+body.className = `
+    flex
+    flex-col
+    items-center
+    px-6
+    min-h-screen
+    bg-radial
+    from-mist-100
+    to-mist-300
+    text-black
+`;
+
 const shell = document.createElement("div");
 shell.className = "w-full md:max-w-xl lg:max-w-3xl flex flex-col gap-4";
 

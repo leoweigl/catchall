@@ -6,7 +6,7 @@ export function thoughtCard(thought: Thought): HTMLDivElement {
     const thoughtCard = document.createElement("div");
     thoughtCard.className = `
         rounded-2xl
-        bg-white
+        bg-mist-50
         sm:py-6 py-4
         sm:px-6 px-4
         flex flex-col items-center
@@ -17,7 +17,7 @@ export function thoughtCard(thought: Thought): HTMLDivElement {
     const title = document.createElement("p");
     title.className = `
         font-semibold
-        text-indigo-700
+        text-mist-900
         sm:text-3xl text-2xl
     `;
     title.textContent = thought.text;

@@ -13,11 +13,13 @@ export function listHeading(optionText: string) {
         py-1 px-2
         drop-shadow-md
         border-2 border-indigo-800
-        rounded-xl
+        rounded-2xl
         bg-white
         hover:bg-indigo-50
         hover:cursor-pointer
-        duration-150
+        hover:border-indigo-800
+        duration-300
+        active:scale-98
     `;
 
     const heading = document.createElement("span");

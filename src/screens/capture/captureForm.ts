@@ -11,7 +11,11 @@ export function captureForm(): HTMLFormElement {
 
     const div = document.createElement("div");
 
-    div.className = "flex flex-col gap-2";
+    div.className = `
+        flex
+        flex-col
+        gap-2
+    `;
 
     form.append(captureArea());
     form.append(div);
