@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
-@theme {
-    --font-sans: "Source Sans 3 Variable", "sans-serif";
+@theme inline {
+    --font-sans: "Source Sans 3 Variable", sans-serif;
+
+    --color-accent-50: var(--color-indigo-50);
+    --color-accent-700: var(--color-indigo-700);
+    --color-accent-900: var(--color-indigo-900);
+}
+
+@utility focus-ring {
+    @apply ring-2 ring-accent-700 outline-none;
+}
+
+@utility active-nav-button {
+    @apply text-accent-900 bg-accent-50
 }
