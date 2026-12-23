@@ -6,7 +6,7 @@ export function header(): HTMLElement {
     const header = document.createElement("header");
     header.className = `
         flex flex-col sm:flex-row justify-between items-start sm:items-center
-        pb-3 sm:pb-1
+        pb-3 sm:pb-2
         pt-1
         gap-1
         mt-2

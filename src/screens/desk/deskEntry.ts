@@ -40,10 +40,11 @@ export function deskEntry(t: Thought): HTMLElement {
     button.textContent = "";
     button.className = `
         size-6 rounded-xl
-        border-2 border-indigo-800
-        bg-indigo-50
+        border-2 border-accent-700
+        bg-accent-50
         shrink-0
-        hover:bg-indigo-200 hover:cursor-pointer
+        hover:bg-accent-200 hover:cursor-pointer
+        focus-visible:focus-ring
         active:scale-98 duration-200
     `;
 

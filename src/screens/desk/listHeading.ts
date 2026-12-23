@@ -12,12 +12,12 @@ export function listHeading(optionText: string) {
         sm:py-2
         py-1 px-2
         drop-shadow-md
-        border-2 border-indigo-800
+        border-2 border-accent-700
         rounded-2xl
         bg-white
-        hover:bg-indigo-50
+        hover:bg-accent-50
         hover:cursor-pointer
-        hover:border-indigo-800
+        focus-visible:focus-ring
         duration-300
         active:scale-98
     `;

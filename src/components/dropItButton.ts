@@ -11,6 +11,7 @@ export function dropItButton(): HTMLInputElement {
         bg-orange-600 rounded-xl
         hover:bg-orange-700
         hover:cursor-pointer
+        focus-visible:focus-ring
         py-2
         shadow-md shadow-mist-400
         active:scale-98

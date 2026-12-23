@@ -1,26 +1,23 @@
 export function navButton(): HTMLAnchorElement {
     const navButton = document.createElement("a");
     navButton.className = `
-        flex justify-center items-center
-        font-semibold
+        button
         sm:rounded-2xl rounded-xl
         sm:px-4 px-2
         sm:py-1 py-0.5
         text-mist-700 sm:text-lg text-base
-        border-2 border-transparent
+        border-transparent
         focus-visible:focus-ring
+
         hover:bg-mist-300
         hover:text-mist-950
-        hover:cursor-pointer
         hover:border-mist-400
-        hover:drop-shadow-sm
-        drop-shadow-mist-300/50
-        duration-150
-        active:scale-98
-        aria-[current=page]:active-nav-button
+        hover:cursor-pointer
+
+        aria-[current=page]:bg-accent-50
+        aria-[current=page]:text-accent-900
+        aria-[current=page]:border-accent-900
         aria-[current=page]:pointer-events-none
-        aria-[current=page]:drop-shadow-sm
-        aria-[current=page]:drop-shadow-mist-500/50
     `;
 
     return navButton;

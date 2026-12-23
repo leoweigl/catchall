@@ -4,14 +4,18 @@
     --font-sans: "Source Sans 3 Variable", sans-serif;
 
     --color-accent-50: var(--color-indigo-50);
+    --color-accent-200: var(--color-indigo-200);
     --color-accent-700: var(--color-indigo-700);
     --color-accent-900: var(--color-indigo-900);
 }
 
 @utility focus-ring {
-    @apply ring-2 ring-accent-700 outline-none;
+    @apply outline-2 outline-indigo-800 outline-offset-2;
 }
 
-@utility active-nav-button {
-    @apply text-accent-900 bg-accent-50
+@utility button {
+    @apply font-semibold;
+    @apply border-2;
+    @apply flex justify-center items-center;
+    @apply duration-150 active:scale-98;
 }

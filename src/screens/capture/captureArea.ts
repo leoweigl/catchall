@@ -14,6 +14,7 @@ export function captureArea(): HTMLLabelElement {
         bg-orange-50 rounded-xl
         p-4 w-full overflow-auto
         h-32 sm:h-40
+        focus-visible:focus-ring
     `;
 
     span.textContent = uiTexts.capture.inputLabel;

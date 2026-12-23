@@ -5,10 +5,10 @@ import { menuButton } from "./menuButton";
 export function popoverMenu(): HTMLElement {
     const popover = document.createElement("nav");
     popover.className = `
-        open:flex items-center flex-col gap-1
+        open:flex items-center flex-col gap-2
         bg-mist-50 opacity-95
-        px-1 py-1
-        rounded-xl
+        p-2
+        rounded-2xl
         shadow-md shadow-mist-700
         border-2 border-mist-700
         inset-auto

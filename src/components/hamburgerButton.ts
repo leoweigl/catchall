@@ -14,7 +14,7 @@ export function hamburgerButton(): HTMLButtonElement {
         rounded-lg sm:rounded-xl
         text-mist-950
         border-2 border-transparent
-        focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:outline-none
+        focus-visible:focus-ring
         hover:bg-mist-300
         hover:cursor-pointer
         hover:border-mist-400

@@ -39,8 +39,7 @@ export function chipGroup<K extends keyof AxisValues>(
             flex items-center
             text-lg sm:text-xl
             px-3
-            sm:pt-1.5 pt-0.5
-            sm:pb-1 pb-0.5
+            sm:py-1 py-0.5
             rounded-2xl bg-mist-50
 
             border-2 border-mist-300
@@ -49,14 +48,11 @@ export function chipGroup<K extends keyof AxisValues>(
             hover:border-mist-400
             hover:cursor-pointer
 
-            has-checked:bg-indigo-700
-            has-checked:border-indigo-950
+            has-checked:bg-accent-700
+            has-checked:border-accent-900
             has-checked:text-white
-            has-checked:drop-shadow-md
-            has-checked:drop-shadow-mist-900/50
 
-            has-focus-visible:ring-2
-            has-focus-visible:ring-orange-600
+            has-focus-visible:focus-ring
         `;
 
         label.textContent = valueLabel(optionGroup.name, option);
