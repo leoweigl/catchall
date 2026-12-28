@@ -15,20 +15,20 @@ const released = makeThought({ decision: "release", closedAt: 6 });
 const all = [open, toDo, clarify, done, released];
 
 describe("filterByDecision", () => {
-    it("liefert nur Gedanken mit der gesuchten Entscheidung", () => {
+    it("returns only thoughts with the given decision", () => {
         expect(ids(filterByDecision(all, "do"))).toEqual([toDo.id, done.id]);
         expect(ids(filterByDecision(all, "discuss"))).toEqual([]);
     });
 });
 
 describe("filterClosedThoughts", () => {
-    it("liefert nur Gedanken mit closedAt", () => {
+    it("returns only thoughts with closedAt", () => {
         expect(ids(filterClosedThoughts(all))).toEqual([done.id, released.id]);
     });
 });
 
 describe("filterUnclosedThoughts", () => {
-    it("liefert nur Gedanken ohne closedAt", () => {
+    it("returns only thoughts without closedAt", () => {
         expect(ids(filterUnclosedThoughts(all))).toEqual([
             open.id,
             toDo.id,
@@ -38,12 +38,12 @@ describe("filterUnclosedThoughts", () => {
 });
 
 describe("filterUndecidedThoughts", () => {
-    it("liefert nur Gedanken ohne Entscheidung", () => {
+    it("returns only thoughts without a decision", () => {
         expect(ids(filterUndecidedThoughts(all))).toEqual([open.id]);
     });
 });
 
-describe("alle Filter", () => {
+describe("all filters", () => {
     const filters = [
         (t: typeof all) => filterByDecision(t, "do"),
         filterClosedThoughts,
@@ -51,13 +51,13 @@ describe("alle Filter", () => {
         filterUndecidedThoughts,
     ];
 
-    it("kommen mit einer leeren Liste klar", () => {
+    it("handle an empty list", () => {
         for (const filter of filters) {
             expect(filter([])).toEqual([]);
         }
     });
 
-    it("verändern die Eingabe nicht", () => {
+    it("do not modify the input", () => {
         const input = [...all];
         for (const filter of filters) {
             filter(input);

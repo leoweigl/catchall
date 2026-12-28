@@ -12,7 +12,7 @@ function formData(entries: Record<string, string | Blob>): FormData {
 
 describe("readFormData", () => {
     beforeEach(() => {
-        // readFormData loggt bei Code-Fehlern; im Test nicht in die Ausgabe schreiben
+        // readFormData logs programming errors; keep them out of the test output
         vi.spyOn(console, "error").mockImplementation(() => {});
     });
 
@@ -20,30 +20,30 @@ describe("readFormData", () => {
         vi.restoreAllMocks();
     });
 
-    it("wirft und loggt, wenn das Feld 'thought' fehlt", () => {
+    it("throws and logs if the 'thought' field is missing", () => {
         expect(() => readFormData(formData({}))).toThrow(
             uiTexts.errors.formUnreadable,
         );
         expect(console.error).toHaveBeenCalledOnce();
     });
 
-    it("wirft, wenn 'thought' kein String ist", () => {
+    it("throws if 'thought' is not a string", () => {
         const data = formData({ thought: new Blob(["x"]) });
 
         expect(() => readFormData(data)).toThrow(uiTexts.errors.formUnreadable);
     });
 
-    it("gibt leeren Text unverändert weiter (Prüfung macht buildThought)", () => {
+    it("passes empty text through unchanged (buildThought validates it)", () => {
         expect(readFormData(formData({ thought: "" })).text).toBe("");
     });
 
-    it("übernimmt den Text", () => {
-        expect(readFormData(formData({ thought: "Steuer machen" })).text).toBe(
-            "Steuer machen",
+    it("keeps the text", () => {
+        expect(readFormData(formData({ thought: "Do taxes" })).text).toBe(
+            "Do taxes",
         );
     });
 
-    it("übernimmt gültige Chip-Werte", () => {
+    it("keeps valid chip values", () => {
         const input = readFormData(
             formData({
                 thought: "x",
@@ -60,7 +60,7 @@ describe("readFormData", () => {
         });
     });
 
-    it("ignoriert fehlende und ungültige Chip-Werte", () => {
+    it("ignores missing and invalid chip values", () => {
         const input = readFormData(
             formData({ thought: "x", urgency: "heavy", kind: "todo" }),
         );

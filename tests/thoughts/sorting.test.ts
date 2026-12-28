@@ -4,7 +4,7 @@ import type { ClosedThought } from "../../src/types";
 import { ids, makeThought } from "../helpers/makeThought";
 
 describe("sortThoughts", () => {
-    it("sortiert nach Dringlichkeit, uneingeordnet an zweiter Stelle", () => {
+    it("sorts by urgency, with unclassified thoughts second", () => {
         const now = makeThought({ urgency: "now" });
         const unclassified = makeThought();
         const soon = makeThought({ urgency: "soon" });
@@ -28,7 +28,7 @@ describe("sortThoughts", () => {
         ]);
     });
 
-    it("sortiert bei gleicher Dringlichkeit nach Gewicht, ohne Gewicht zuletzt", () => {
+    it("sorts by weight for equal urgency, without weight last", () => {
         const heavy = makeThought({ urgency: "soon", weight: "heavy" });
         const medium = makeThought({ urgency: "soon", weight: "medium" });
         const light = makeThought({ urgency: "soon", weight: "light" });
@@ -44,7 +44,7 @@ describe("sortThoughts", () => {
         ]);
     });
 
-    it("sortiert bei Gleichstand nach createdAt, älteste zuerst", () => {
+    it("breaks ties by createdAt, oldest first", () => {
         const newer = makeThought({ urgency: "now", createdAt: 300 });
         const older = makeThought({ urgency: "now", createdAt: 100 });
         const middle = makeThought({ urgency: "now", createdAt: 200 });
@@ -54,7 +54,7 @@ describe("sortThoughts", () => {
         expect(ids(result)).toEqual([older.id, middle.id, newer.id]);
     });
 
-    it("gewichtet Dringlichkeit vor Gewicht und Alter", () => {
+    it("ranks urgency above weight and age", () => {
         const oldHeavySomeday = makeThought({
             urgency: "someday",
             weight: "heavy",
@@ -71,7 +71,7 @@ describe("sortThoughts", () => {
         expect(ids(result)).toEqual([newLightNow.id, oldHeavySomeday.id]);
     });
 
-    it("verändert die Eingabe nicht", () => {
+    it("does not modify the input", () => {
         const input = [
             makeThought({ urgency: "someday" }),
             makeThought({ urgency: "now" }),
@@ -89,7 +89,7 @@ function closed(closedAt: number): ClosedThought {
 }
 
 describe("sortThoughtsByClosed", () => {
-    it("zeigt zuletzt erledigte Gedanken zuerst", () => {
+    it("puts the most recently closed thoughts first", () => {
         const first = closed(100);
         const last = closed(300);
         const middle = closed(200);
@@ -99,7 +99,7 @@ describe("sortThoughtsByClosed", () => {
         expect(ids(result)).toEqual([last.id, middle.id, first.id]);
     });
 
-    it("verändert die Eingabe nicht", () => {
+    it("does not modify the input", () => {
         const input = [closed(1), closed(2)];
         const copy = [...input];
 

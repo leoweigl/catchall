@@ -3,11 +3,11 @@ import { nextThought } from "../../src/thoughts/nextThought";
 import { makeThought } from "../helpers/makeThought";
 
 describe("nextThought", () => {
-    it("liefert undefined bei leerer Liste", () => {
+    it("returns undefined for an empty list", () => {
         expect(nextThought([])).toBeUndefined();
     });
 
-    it("überspringt entschiedene und abgeschlossene Gedanken", () => {
+    it("skips decided and closed thoughts", () => {
         const decided = makeThought({ decision: "do", urgency: "now" });
         const closed = makeThought({ closedAt: 5, urgency: "now" });
         const open = makeThought({ urgency: "someday" });
@@ -15,7 +15,7 @@ describe("nextThought", () => {
         expect(nextThought([decided, closed, open])).toBe(open);
     });
 
-    it("liefert undefined, wenn alles entschieden ist", () => {
+    it("returns undefined if everything is decided", () => {
         const all = [
             makeThought({ decision: "clarify" }),
             makeThought({ decision: "release", closedAt: 1 }),
@@ -24,14 +24,14 @@ describe("nextThought", () => {
         expect(nextThought(all)).toBeUndefined();
     });
 
-    it("liefert den Gedanken, der im Stapel zuerst kommt", () => {
+    it("returns the thought that comes first in the stack", () => {
         const someday = makeThought({ urgency: "someday" });
         const now = makeThought({ urgency: "now" });
 
         expect(nextThought([someday, now])).toBe(now);
     });
 
-    it("verändert die Eingabe nicht", () => {
+    it("does not modify the input", () => {
         const input = [makeThought({ urgency: "someday" }), makeThought()];
         const copy = [...input];
 
