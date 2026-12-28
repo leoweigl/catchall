@@ -12,7 +12,7 @@ describe("buildThought", () => {
         vi.useRealTimers();
     });
 
-    it("wirft bei leerem oder nur aus Leerzeichen bestehendem Text", () => {
+    it("throws for empty or whitespace-only text", () => {
         for (const text of ["", "   \n "]) {
             expect(() => buildThought({ text })).toThrow(
                 uiTexts.errors.emptyThought,
@@ -20,23 +20,24 @@ describe("buildThought", () => {
         }
     });
 
-    it("baut einen Gedanken mit id, Text und Zeitstempel", () => {
-        const thought = buildThought({ text: "Steuer machen" });
+    it("builds a thought with id, text and timestamps", () => {
+        const thought = buildThought({ text: "Do taxes" });
 
-        expect(thought.text).toBe("Steuer machen");
+        expect(thought.text).toBe("Do taxes");
         expect(typeof thought.id).toBe("string");
         expect(thought.id.length).toBeGreaterThan(0);
         expect(thought.createdAt).toBe(Date.now());
+        expect(thought.updatedAt).toBe(Date.now());
     });
 
-    it("vergibt für jeden Gedanken eine eigene id", () => {
+    it("gives every thought its own id", () => {
         const a = buildThought({ text: "a" });
         const b = buildThought({ text: "b" });
 
         expect(a.id).not.toBe(b.id);
     });
 
-    it("übernimmt die Chip-Werte aus dem Input", () => {
+    it("keeps the chip values from the input", () => {
         const thought = buildThought({
             text: "x",
             urgency: "now",
@@ -51,14 +52,14 @@ describe("buildThought", () => {
         });
     });
 
-    it("verändert den Input nicht", () => {
+    it("does not modify the input", () => {
         const input = { text: "x" };
         buildThought(input);
 
         expect(input).toEqual({ text: "x" });
     });
 
-    it("setzt weder Entscheidung noch closedAt", () => {
+    it("sets neither a decision nor closedAt", () => {
         const thought = buildThought({ text: "x" });
 
         expect(thought.decision).toBeUndefined();

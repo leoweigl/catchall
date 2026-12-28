@@ -7,7 +7,10 @@ export function updateThought(updated: Thought) {
 
     thoughts = thoughts.map((t) => {
         if (t.id === updated.id) {
-            return updated;
+            return {
+                ...updated,
+                updatedAt: Date.now(),
+            };
         }
         return t;
     });

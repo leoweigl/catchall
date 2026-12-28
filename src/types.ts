@@ -14,6 +14,7 @@ export type Thought = {
     kind?: Kind;
     decision?: Decision;
     closedAt?: number;
+    updatedAt: number;
 };
 
 export type ThoughtInput = Pick<

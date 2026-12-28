@@ -6,9 +6,12 @@ export function buildThought(input: ThoughtInput): Thought {
         throw new Error(uiTexts.errors.emptyThought);
     }
 
+    const now = Date.now();
+
     return {
         ...input,
         id: crypto.randomUUID(),
-        createdAt: Date.now(),
+        createdAt: now,
+        updatedAt: now,
     };
 }

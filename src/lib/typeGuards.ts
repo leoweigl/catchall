@@ -36,8 +36,15 @@ export function isThoughtList(value: unknown): value is Thought[] {
     return value.every(isThought);
 }
 
-function isThought(value: unknown): value is Thought {
+export function isObject(value: unknown): value is object {
     if (value === null || typeof value !== "object") {
+        return false;
+    }
+    return true;
+}
+
+function isThought(value: unknown): value is Thought {
+    if (!isObject(value)) {
         return false;
     }
 
@@ -50,6 +57,10 @@ function isThought(value: unknown): value is Thought {
     }
 
     if (!("createdAt" in value) || typeof value.createdAt !== "number") {
+        return false;
+    }
+
+    if (!("updatedAt" in value) || typeof value.updatedAt !== "number") {
         return false;
     }
 

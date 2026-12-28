@@ -8,6 +8,7 @@ export function makeThought(overrides: Partial<Thought> = {}): Thought {
         id: `id-${counter}`,
         text: `Thought ${counter}`,
         createdAt: 1000,
+        updatedAt: 1000,
         ...overrides,
     };
 }
