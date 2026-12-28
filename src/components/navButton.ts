@@ -18,6 +18,7 @@ export function navButton(): HTMLAnchorElement {
         aria-[current=page]:text-accent-900
         aria-[current=page]:border-accent-900
         aria-[current=page]:pointer-events-none
+        aria-[current=page]:focus-visible:border-transparent
     `;
 
     return navButton;
