@@ -46,3 +46,10 @@ export type LabelValues = AxisValues & { decision: Decision };
 export type ValueLabels = {
     [K in keyof LabelValues]: Record<LabelValues[K], string>;
 };
+
+export type ThoughtExport = {
+    app: "catchall";
+    version: 1;
+    exportedAt: number;
+    thoughts: Thought[];
+};
