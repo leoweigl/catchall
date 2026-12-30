@@ -3,10 +3,8 @@ import { uiTexts } from "../data/uiTexts";
 import { displayError } from "../lib/displayError";
 import { downloadJson } from "../lib/downloadJson";
 import { exportFileName } from "../lib/exportFileName";
-import { toErrorMessage } from "../lib/toErrorMessage";
 import { loadThoughts } from "../storage/loadThoughts";
 import { buildExport } from "../thoughts/buildExport";
-import { errorCard } from "./errorCard";
 import { menuLink } from "./menuLink";
 
 export function popoverMenu(): HTMLElement {
