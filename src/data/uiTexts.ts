@@ -11,6 +11,9 @@ export const uiTexts = {
         desk: "Desk",
         archive: "Archive",
     },
+    menu: {
+        export: "Export Thoughts",
+    },
     capture: {
         heading: "Capture Thoughts",
         inputLabel: "Your thoughts",

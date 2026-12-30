@@ -19,3 +19,12 @@
     @apply flex justify-center items-center;
     @apply duration-150 active:scale-98;
 }
+
+@utility menu-item {
+    @apply flex items-center;
+    @apply px-3 py-1.5 rounded-lg;
+    @apply text-lg font-semibold text-mist-700 whitespace-nowrap;
+    @apply hover:bg-mist-300 hover:text-mist-950 hover:cursor-pointer;
+    @apply focus-visible:focus-ring;
+    @apply duration-150 active:scale-98;
+}
