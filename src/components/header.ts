@@ -1,8 +1,8 @@
 import { uiTexts } from "../data/uiTexts";
-import { hamburgerButton } from "./hamburgerButton";
-import { popoverMenu } from "./popoverMenu";
+import { hamburgerButton } from "./menu/hamburgerButton";
+import { popoverMenu } from "./menu/popoverMenu";
 
-export function header(): HTMLElement {
+export function header(onImport: () => void): HTMLElement {
     const header = document.createElement("header");
     header.className = `
         flex flex-col sm:flex-row justify-between items-start sm:items-center
@@ -23,7 +23,7 @@ export function header(): HTMLElement {
     heading.className = "text-3xl sm:text-4xl font-bold";
 
     const hamburgerMenuButton = hamburgerButton();
-    const popover = popoverMenu();
+    const popover = popoverMenu(onImport);
 
     hamburgerMenuButton.popoverTargetElement = popover;
 

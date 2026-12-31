@@ -1,5 +1,5 @@
-import { uiTexts } from "../data/uiTexts";
-import menuIcon from "../assets/menu.svg?raw";
+import { uiTexts } from "../../data/uiTexts";
+import menuIcon from "/src/assets/menu.svg?raw";
 
 export function hamburgerButton(): HTMLButtonElement {
     const hamburger = document.createElement("button");

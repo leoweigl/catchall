@@ -13,6 +13,8 @@ export const uiTexts = {
     },
     menu: {
         export: "Export Thoughts",
+        import: "Import Thoughts",
+        imported: "Import successful",
     },
     capture: {
         heading: "Capture Thoughts",

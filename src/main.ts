@@ -32,7 +32,7 @@ shell.className = "w-full md:max-w-xl lg:max-w-3xl flex flex-col gap-4";
 
 const navGroup = navContainer();
 const main = document.createElement("main");
-const appHeader = header();
+const appHeader = header(refreshScreen);
 
 const navs = NAV_ROUTES.map((r) => {
     const nav = navButton();
@@ -54,7 +54,7 @@ appHeader.append(navGroup);
 shell.append(appHeader, main, toastSpace());
 
 function switchView() {
-    const hash = location.hash || CAPTURE_ROUTE.hash;
+    const hash = currentHash();
     const navLinks = document.querySelectorAll<HTMLAnchorElement>("nav a");
 
     try {
@@ -74,6 +74,16 @@ function switchView() {
     } catch (e) {
         main.replaceChildren(errorScreen(toErrorMessage(e)));
     }
+}
+
+function refreshScreen() {
+    if (currentHash() === CAPTURE_ROUTE.hash) return;
+
+    switchView();
+}
+
+function currentHash() {
+    return location.hash || CAPTURE_ROUTE.hash;
 }
 
 switchView();
