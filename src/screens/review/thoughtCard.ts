@@ -19,6 +19,8 @@ export function thoughtCard(thought: Thought): HTMLDivElement {
         font-semibold
         text-mist-900
         sm:text-3xl text-2xl
+        break-words
+        max-w-full
     `;
     title.textContent = thought.text;
 
