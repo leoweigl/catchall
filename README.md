@@ -37,11 +37,22 @@ Besides _how urgent_ something is, catchall also asks _how much it weighs on you
 
 - Everything you decided on and haven't finished, grouped by decision
 - Check items off with a short animation
+- Collapse sections you don't need right now
 
 ### Archive
 
 - Finished and released thoughts – nothing is ever deleted
 - Most recently closed first
+
+### Export & Import
+
+- Save all thoughts as a JSON file, as a backup or to move them to another device
+- Importing merges instead of replacing: new thoughts are added, and for known ones the latest change wins
+- Files are checked first; an invalid one changes nothing
+
+<p align="center">
+  <img src="docs/media/export-import.gif" alt="Exporting thoughts on one device and importing the file on another, where they appear on the desk" width="700">
+</p>
 
 ## How it works
 
@@ -67,10 +78,12 @@ The review stack only shows thoughts without a decision, sorted by:
 
 - **No UI framework** – plain TypeScript and the DOM, to understand what frameworks do for you
 - **Local-first** – data lives in `localStorage`, so the app works without an account or a server
-- **Validated on load** – stored data passes through type guards before the app trusts it
+- **Export/import before sync** – moves data between devices without accounts or a server
+- **Versioned export format** – the app can recognize files from a newer version
+- **Validated on load and import** – stored data and imported files pass through type guards before the app trusts them
 - **Compiler-checked lookups** – labels and chip colors are mapped types over the possible values; a missing entry is a build error
 - **Platform over libraries** – menu via the Popover API, positioned with CSS Anchor Positioning
-- **Pure functions for logic** – filtering and sorting take an array and return a new one
+- **Pure functions for logic** – filtering, sorting and merging take arrays and return a new one
 - **Tests gate deployment** – CI runs the test suite before every build and deploy
 
 ## Tech stack
@@ -91,7 +104,7 @@ src/
 ├── lib/          helpers: type guards, error handling, toasts
 ├── screens/      one folder per screen: capture, review, desk, archive
 ├── storage/      reading and writing thoughts to localStorage
-├── thoughts/     pure logic: build, filter and sort thoughts
+├── thoughts/     pure logic: build, filter, sort, merge, export and import
 ├── types.ts      shared types, derived from the values in data/
 └── main.ts       entry point and hash routing
 tests/            mirrors src/
@@ -106,7 +119,7 @@ flowchart LR
     values --> ui["components & screens"]
     lookups --> ui
     storage["storage/"] --> ui
-    logic["thoughts/<br/>filter & sort"] --> ui
+    logic["thoughts/<br/>filter, sort & merge"] --> ui
 ```
 
 ## Getting started
@@ -134,15 +147,16 @@ npm run dev
 
 ### Next
 
-- [ ] Export & import thoughts as JSON – backup and moving data between devices
 - [ ] Save with Ctrl/Cmd + Enter
-- [ ] Desk: collapse and expand each section by clicking its heading
+- [ ] Desk: keep sections collapsed after checking something off
 - [ ] Archive: tell apart _done_ and _released_ thoughts
 
 ### Later
 
 - [ ] Change a thought's classification during review
 - [ ] Show how many thoughts are left in the review stack
+- [ ] Make the review look like an actual stack of cards
+- [ ] Show how many thoughts an import added or updated
 - [ ] Installable and offline-ready (PWA)
 
 ### Ideas
