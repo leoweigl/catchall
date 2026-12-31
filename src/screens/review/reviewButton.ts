@@ -4,19 +4,18 @@ export function reviewButton(): HTMLButtonElement {
     button.className = `
         button
         text-lg sm:text-2xl
-        text-mist-800
+        text-mist-900
         bg-mist-100
-        border-mist-300
+        border-mist-400
         sm:rounded-3xl
         rounded-2xl
         sm:py-4 py-3
         sm:w-56 w-28
         focus-visible:focus-ring
-
-        hover:bg-mist-200
-        hover:border-mist-400
-        hover:drop-shadow-sm
-        hover:drop-shadow-black/50
+        hover:bg-accent-50
+        hover:border-accent-700
+        hover:text-mist-950
+        hover:scale-103
         hover:cursor-pointer
     `;
 
