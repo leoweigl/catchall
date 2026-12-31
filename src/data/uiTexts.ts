@@ -49,5 +49,8 @@ export const uiTexts = {
         emptyThought: "Thought can't be empty.",
         notFound: "Thought not found",
         invalidData: "Loaded data is invalid",
+        invalidImportData: "Imported data is invalid",
+        invalidVersion:
+            "This file was created with a newer version of catchall",
     },
 } as const;
