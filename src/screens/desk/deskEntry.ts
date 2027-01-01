@@ -38,20 +38,32 @@ export function deskEntry(t: Thought): HTMLElement {
     `;
 
     const button = document.createElement("button");
-    button.innerHTML = checkIcon;
+    button.type = "button";
     button.className = `
+        group
+        size-11 shrink-0
+        -mr-2.5 -my-2.5
+        flex items-center justify-center
+        outline-none
+        hover:cursor-pointer
+    `;
+
+    const circle = document.createElement("span");
+    circle.innerHTML = checkIcon;
+    circle.className = `
         size-6 rounded-xl
         flex items-center justify-center
         *:size-4
         text-accent-700/40
         border-2 border-accent-700
         bg-accent-50
-        shrink-0
-        hover:bg-accent-200 hover:cursor-pointer
-        hover:text-accent-700 focus-visible:text-accent-700
-        focus-visible:focus-ring
-        active:scale-98 duration-200
+        group-hover:bg-accent-200
+        group-hover:text-accent-700
+        group-focus-visible:text-accent-700
+        group-focus-visible:focus-ring
+        group-active:scale-98 duration-200
     `;
+    button.append(circle);
 
     button.dataset.id = t.id;
     button.ariaLabel = uiTexts.desk.markAsDone(t.text);
