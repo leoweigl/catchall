@@ -9,14 +9,25 @@ import { toErrorMessage } from "../../lib/toErrorMessage";
 
 export function archiveScreen(): HTMLDivElement {
     const archive = screenShell(uiTexts.archive.heading);
-    try {
-        const thoughts = loadThoughts();
 
-        archive.append(
-            archiveList(sortThoughtsByClosed(filterClosedThoughts(thoughts))),
-        );
-    } catch (e) {
-        archive.append(errorCard(toErrorMessage(e)));
+    const archiveContainer = document.createElement("div");
+    archiveContainer.className = "flex flex-col gap-2";
+    archive.append(archiveContainer);
+
+    render();
+
+    function render() {
+        try {
+            const thoughts = loadThoughts();
+
+            archiveContainer.replaceChildren(
+                archiveList(
+                    sortThoughtsByClosed(filterClosedThoughts(thoughts)),
+                ),
+            );
+        } catch (e) {
+            archiveContainer.replaceChildren(errorCard(toErrorMessage(e)));
+        }
     }
 
     return archive;
