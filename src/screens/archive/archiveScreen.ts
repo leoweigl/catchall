@@ -10,7 +10,7 @@ import { toErrorMessage } from "../../lib/toErrorMessage";
 export function archiveScreen(): HTMLDivElement {
     const archive = screenShell(uiTexts.archive.heading);
 
-    const archiveContainer = document.createElement("div");
+    const archiveContainer = document.createElement("form");
     archiveContainer.className = "flex flex-col gap-2";
     archive.append(archiveContainer);
 

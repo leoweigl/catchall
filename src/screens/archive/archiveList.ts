@@ -32,7 +32,7 @@ export function archiveList(thoughts: ClosedThought[]): HTMLElement {
             odd:bg-mist-50
         `;
 
-        const card = document.createElement("div");
+        const card = document.createElement("label");
         card.className = `
             flex sm:justify-between flex-col sm:flex-row gap-1 sm:items-center
             min-w-0
@@ -64,7 +64,15 @@ export function archiveList(thoughts: ClosedThought[]): HTMLElement {
             self-start
         `;
 
-        card.append(title, subtitle);
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "thoughtId";
+        checkbox.id = t.id;
+        checkbox.className = `
+            has-checked:accent-accent-700
+        `;
+
+        card.append(checkbox, title, subtitle);
         entry.append(card);
         list.append(entry);
     });
