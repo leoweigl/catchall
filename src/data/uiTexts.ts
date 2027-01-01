@@ -37,6 +37,8 @@ export const uiTexts = {
         heading: "Desk",
         empty: (decision: string) => `No '${decision}'-Thought left.`,
         markAsDone: (thought: string) => `Mark as done: ${thought}`,
+        markAsDoneHint: "Mark as done",
+        done: "Done – moved to archive",
     },
     archive: {
         heading: "Archive",

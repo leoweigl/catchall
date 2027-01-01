@@ -2,6 +2,7 @@ import { uiTexts } from "../../data/uiTexts";
 import { errorCard } from "../../components/errorCard";
 import { DESK_DECISIONS } from "../../data/deskDecisions";
 import { displayError } from "../../lib/displayError";
+import { displayToast } from "../../lib/displayToast";
 import {
     filterByDecision,
     filterUnclosedThoughts,
@@ -43,6 +44,7 @@ export function deskScreen(): HTMLDivElement {
         try {
             updateThought({ ...currentThought, closedAt: Date.now() });
             entry?.classList.add("line-through", "opacity-50");
+            displayToast(uiTexts.desk.done, false);
 
             setTimeout(render, 500);
         } catch (e) {

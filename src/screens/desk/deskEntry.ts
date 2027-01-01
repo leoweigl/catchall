@@ -1,6 +1,7 @@
 import { optionChips } from "../../components/optionChips";
 import { uiTexts } from "../../data/uiTexts";
 import type { Thought } from "../../types";
+import checkIcon from "../../assets/check.svg?raw";
 
 export function deskEntry(t: Thought): HTMLElement {
     const entry = document.createElement("li");
@@ -37,19 +38,24 @@ export function deskEntry(t: Thought): HTMLElement {
     `;
 
     const button = document.createElement("button");
-    button.textContent = "";
+    button.innerHTML = checkIcon;
     button.className = `
         size-6 rounded-xl
+        flex items-center justify-center
+        *:size-4
+        text-accent-700/40
         border-2 border-accent-700
         bg-accent-50
         shrink-0
         hover:bg-accent-200 hover:cursor-pointer
+        hover:text-accent-700 focus-visible:text-accent-700
         focus-visible:focus-ring
         active:scale-98 duration-200
     `;
 
     button.dataset.id = t.id;
     button.ariaLabel = uiTexts.desk.markAsDone(t.text);
+    button.title = uiTexts.desk.markAsDoneHint;
 
     card.append(title, chips);
     entry.append(card, button);
